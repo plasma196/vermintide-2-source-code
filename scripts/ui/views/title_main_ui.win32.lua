@@ -403,16 +403,29 @@ end
 
 function TitleMainUI:_update_gamepad_input(dt, t, input_service)
 	local current_index = self._current_menu_index or 1
-	local menu_item = self._current_menu_widgets[current_index] 
-	local menu_item_content = menu_item.content
+	local menu_widgets = self._current_menu_widgets
 	local breadcrumbs = self._breadcrumbs
 
 	if input_service:get("up") then
-		current_index = math.clamp(current_index - 1, 1, #self._current_menu_widgets)
-		self:_play_sound("play_gui_inventory_item_hover")
+		for i=current_index-1, 1, -1 do
+			local widget = menu_widgets[i]
+			local button_text = widget.content and widget.content.button_text
+			if widget and not (button_text and button_text.disable_button) then
+				current_index = i
+				self:_play_sound("play_gui_inventory_item_hover")
+				break
+			end
+		end
 	elseif input_service:get("down") then
-		current_index = math.clamp(current_index + 1, 1, #self._current_menu_widgets)
-		self:_play_sound("play_gui_inventory_item_hover")
+		for i=current_index+1, #menu_widgets do
+			local widget = menu_widgets[i]
+			local button_text = widget.content and widget.content.button_text
+			if widget and not (button_text and button_text.disable_button) then
+				current_index = i
+				self:_play_sound("play_gui_inventory_item_hover")
+				break
+			end
+		end
 	elseif input_service:get("start", true) then
 		current_index = self:_activate_menu_widget(current_index)
 	elseif not table.is_empty(breadcrumbs) then
@@ -488,6 +501,14 @@ function TitleMainUI:_update_input(dt, t, render_background_only)
 
 	local input_service = self._input_manager:get_service("main_menu")
 	local mouse_active = Managers.input:is_device_active("mouse")
+
+	do
+		local widget = self._current_menu_widgets[self._current_menu_index]
+		local button_text = widget and widget.content and widget.content.button_text
+		if button_text and button_text.disable_button then
+			self:_update_selection(1)
+		end
+	end
 
 	if mouse_active then
 		self:_update_mouse_input(dt, t, input_service)

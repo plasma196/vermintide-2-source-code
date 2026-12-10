@@ -43,7 +43,7 @@ local damage_templates = {
                 attack = 0.1,
                 impact = 0.1,
             },
-            range_modifier_settings = drop_off_ranges.carbine_dropoff_ranges,
+            range_modifier_settings = drop_off_ranges.sniper_dropoff_ranges,
         },
         charge_value = "projectile",
         no_stagger_damage_reduction_ranged = true,

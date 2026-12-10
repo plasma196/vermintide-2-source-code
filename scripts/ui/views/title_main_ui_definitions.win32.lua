@@ -657,11 +657,17 @@ local function create_menu_button(scenegraph_id, text, callback, menu_option_dat
 	local localized_text = Localize(text)
 	local upper_case = not string.find(localized_text, "{#")	
 
+	local disabled_func = menu_option_data and menu_option_data.disabled_func
+	local extra_info_func = menu_option_data and menu_option_data.extra_info_func
+
 	return {
 		element = {
 			passes = {
 				{ 	pass_type = "hotspot",
 					content_id = "button_text",
+					content_change_function = function(content)
+						content.disable_button = disabled_func and disabled_func()
+					end
 				},
 				{	pass_type = "text",
 					style_id = "text",
@@ -689,6 +695,15 @@ local function create_menu_button(scenegraph_id, text, callback, menu_option_dat
 					text_id = "text_field",
 					content_check_function = function(content)
 						return content.button_text.disable_button
+					end,
+				},
+				{	pass_type = "text",
+					style_id = "text_extra_info",
+					text_id = "text_extra_info",
+					content_check_function = function(content)
+						local extra_info = extra_info_func and extra_info_func()
+						content.text_extra_info = extra_info
+						return extra_info
 					end,
 				},
 				{	pass_type = "texture_uv",
@@ -723,6 +738,7 @@ local function create_menu_button(scenegraph_id, text, callback, menu_option_dat
 				uvs = { {0,1}, {1,0}},
 			},
 			alpha_value = 255,
+			text_extra_info = "",
 		},
 		style = {
 			text = {
@@ -754,9 +770,20 @@ local function create_menu_button(scenegraph_id, text, callback, menu_option_dat
 				word_wrap = false,
 				font_type = "hell_shark",
 				vertical_alignment = "center",
-				horizontal_alignment = "left",
-				text_color = Colors.get_color_table_with_alpha("gray", 50),
+				horizontal_alignment = "center",
+				text_color = Colors.get_color_table_with_alpha("gray", 255),
 				offset = { 0, 0, 4 },
+			},
+			text_extra_info = {
+				upper_case = false,
+				localize = false,
+				font_size = 18,
+				word_wrap = false,
+				font_type = "hell_shark",
+				vertical_alignment = "center",
+				horizontal_alignment = "center",
+				text_color = Colors.get_color_table_with_alpha("gray", 180),
+				offset = { 0, -18, 4 },
 			},
 			icon = {
 				texture_size = { 24 * 1.5, 24 * 1.5},

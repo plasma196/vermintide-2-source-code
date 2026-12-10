@@ -66,9 +66,19 @@ function CareerAbilityDRSlayer:update(unit, input, dt, context, t)
 		if not self:_ability_available() then
 			return
 		end
-		if input_extension:get("action_career") then
+		
+		local buff_extension = self._buff_extension
+		local double_buff_grace = buff_extension:get_buff_type("bardin_slayer_activated_ability_leap_damage_buff_grace_period")
+
+		if input_extension:get("action_career") and not double_buff_grace then
 			self:_start_priming()
 		end
+		
+
+
+
+
+
 	elseif self._is_priming then
 		local result, new_landing_position, leap_distance = self:_update_priming()
 		

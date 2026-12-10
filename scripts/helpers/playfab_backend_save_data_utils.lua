@@ -167,6 +167,8 @@ function PlayfabBackendSaveDataUtils.update_offline_data(external_cb)
 	offline_save_data.items = table.clone(online_save_data.items)	
 	offline_save_data.user_data = table.clone(online_save_data.user_data)
 
+	offline_save_data._update_offline_data_timestamp = os.time()
+
 	
 	PlayfabBackendSaveDataUtils.clear_online_data()
 	Managers.save:auto_save(SaveFileName, SaveData, callback(PlayfabBackendSaveDataUtils, "cb_offline_data_updated", external_cb))
@@ -203,6 +205,7 @@ function PlayfabBackendSaveDataUtils.store_online_data(mirror)
 
 	local online_save_data = OnlineMirrorSaveData
 	online_save_data.dirty = true
+	online_save_data._store_online_data_timestamp = os.time()
 
 	
 	for key, value in pairs(mirror._best_power_levels) do

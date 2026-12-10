@@ -1759,7 +1759,7 @@ TalentTrees.wood_elf = {
 
 		{ "kerillian_shade_thp_ninjafencer", "kerillian_shade_thp_smiter", "kerillian_shade_thp_linesman"},	
 
-		{ "kerillian_shade_increased_critical_strike_damage", "kerillian_shade_increased_parry_window", "kerillian_shade_stacking_crit_chance_on_headshot"}, 
+		{ "kerillian_shade_increased_critical_strike_damage", "kerillian_shade_increased_parry_window", "kerillian_shade_stacking_headshot_damage_on_headshot"}, 
 		{ "kerillian_shade_smiter_unbalance", "kerillian_shade_finesse_unbalance", "kerillian_shade_power_level_unbalance"},
 		{ "kerillian_shade_charged_backstabs", "kerillian_shade_backstabs_cooldown_regeneration", "kerillian_shade_backstabs_replenishes_ammunition"},
 

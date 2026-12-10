@@ -93,7 +93,7 @@ local damage_templates = {
 				attack = 0.3,
 				impact = 0.25,
 			},
-			range_modifier_settings = drop_off_ranges.carbine_dropoff_ranges,
+			range_modifier_settings = drop_off_ranges.sniper_dropoff_ranges,
 			dot_template_name = "we_deus_01_dot_fast",
 		},
 		charge_value = "projectile",
