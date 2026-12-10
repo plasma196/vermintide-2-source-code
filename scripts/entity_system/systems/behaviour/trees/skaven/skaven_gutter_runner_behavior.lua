@@ -1,0 +1,33 @@
+local ACTIONS = BreedActions.skaven_gutter_runner
+
+BreedBehaviors.gutter_runner =
+{
+	"BTSelector", name = "gutter_runner",
+		{ "BTFallAction", name = "falling", condition = "is_gutter_runner_falling" },
+		{ "BTStaggerAction", name = "stagger", condition = "stagger",  action_data = ACTIONS.stagger },
+		{ "BTSpawningAction", name = "spawn", condition = "spawn" },
+		{ "BTInVortexAction", name = "in_vortex", condition = "in_vortex" },
+		{ "BTSelector", name = "smartobject", condition = "gutter_runner_at_smartobject",
+			{ "BTTeleportAction", name = "teleport", condition = "at_teleport_smartobject" },
+			{ "BTJumpAcrossAction", name = "jump_across", condition = "at_jump_smartobject" },
+			{ "BTSmashDoorAction", name = "smash_door", condition = "at_door_smartobject", action_data = ACTIONS.smash_door },
+			{ "BTNinjaHighGroundAction", name = "climb", condition = "at_climb_smartobject" },
+		},
+		{ "BTNinjaVanishAction", name = "ninja_vanish", condition = "ninja_vanish", action_data = ACTIONS.ninja_vanish },
+		{ "BTSequence", name = "quick_jump", condition = "quick_jump",
+			{ "BTCrazyJumpAction", name = "crazy_jump_x",action_data = ACTIONS.jump },
+			{ "BTTargetPouncedAction", name = "target_pounced-x", action_data = ACTIONS.target_pounced },
+		},
+		{ "BTSequence", name = "approach_target", condition = "comitted_to_target",
+			{ "BTNinjaApproachAction", name = "approaching" },
+			{ "BTPrepareForCrazyJumpAction", name = "prepare_crazy_jump", action_data = ACTIONS.prepare_crazy_jump },
+			{ "BTCrazyJumpAction", name = "crazy_jump", action_data = ACTIONS.jump  },
+			{ "BTTargetPouncedAction", name = "target_pounced", action_data = ACTIONS.target_pounced },
+		},
+		{ "BTSequence", name = "skulking", condition = "can_see_player",
+			 { "BTSkulkAroundAction", name = "skulk_around", action_data = ACTIONS.skulking },
+			 { "BTSkulkIdleAction", name = "skulk_idle", action_data = ACTIONS.skulk_idle },
+		},
+		{ "BTCirclePreyAction", name = "abide", condition = "secondary_target" },
+		{ "BTIdleAction", name = "idle" },
+}

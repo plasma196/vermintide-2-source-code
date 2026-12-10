@@ -1,0 +1,161 @@
+
+Connections = [
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Out"
+		FromNode = "fbae4664-982f-4f0d-a3db-af1e0ed7a6b8"
+		Id = "3adc39a6-38b2-4ed3-ac6e-b35a44ca9cc2"
+		Priority = 0
+		ToItem = "In"
+		ToNode = "d5093a31-487d-486c-8028-55bdb617bdc0"
+	}
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Out"
+		FromNode = "3ae588a6-4d71-4067-9fb1-8023c875dcda"
+		Id = "c471ffdb-e7d3-4562-8b98-462bf3be66b9"
+		Priority = 0
+		ToItem = "In"
+		ToNode = "d5093a31-487d-486c-8028-55bdb617bdc0"
+	}
+	{
+		Class = "Stingray.Flow.VariableConnection"
+		FromItem = "TouchingUnit"
+		FromNode = "58513929-d73c-472d-b858-84a8d03c61e0"
+		Id = "325be30d-ed3e-48fb-a7bb-bc416e9ac972"
+		ToItem = "BotUnit"
+		ToNode = "80005b01-75eb-4b7c-a91e-346bf71cead5"
+		Type = "Unit"
+	}
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Enter"
+		FromNode = "58513929-d73c-472d-b858-84a8d03c61e0"
+		Id = "cc814142-81e8-4441-8618-669c639692ee"
+		Priority = 0
+		ToItem = "Enter"
+		ToNode = "80005b01-75eb-4b7c-a91e-346bf71cead5"
+	}
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Leave"
+		FromNode = "58513929-d73c-472d-b858-84a8d03c61e0"
+		Id = "13bdb126-9668-4db2-9a25-2af604ce72ff"
+		Priority = 0
+		ToItem = "Leave"
+		ToNode = "80005b01-75eb-4b7c-a91e-346bf71cead5"
+	}
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Enter"
+		FromNode = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		Id = "804f9375-a344-4687-859a-0b8d12774b71"
+		Priority = 0
+		ToItem = "Enter"
+		ToNode = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+	}
+	{
+		Class = "Stingray.Flow.EventConnection"
+		FromItem = "Leave"
+		FromNode = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		Id = "9ac3335b-f799-427d-99a2-fff82be81c63"
+		Priority = 0
+		ToItem = "Leave"
+		ToNode = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+	}
+	{
+		Class = "Stingray.Flow.VariableConnection"
+		FromItem = "TouchingUnit"
+		FromNode = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		Id = "f01ef995-bc30-4140-8524-f39e83d6e38a"
+		ToItem = "BotUnit"
+		ToNode = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+		Type = "Unit"
+	}
+	{
+		Class = "Stingray.Flow.VariableConnection"
+		FromItem = "TouchingActor"
+		FromNode = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		Id = "55ca629b-befc-4b7c-afa5-e793ef437096"
+		ToItem = "BotActor"
+		ToNode = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+		Type = "Actor"
+	}
+]
+Groups = [
+]
+Nodes = [
+	{
+		Actor = {
+			Value = "collision"
+		}
+		Class = "Stingray.Flow.PhysicsTrigger"
+		Enter = {
+		}
+		Id = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		Leave = {
+		}
+		NodeLocation = {
+			X = 60
+			Y = 160
+		}
+		TouchedActor = {
+		}
+		TouchingActor = {
+		}
+		TouchingUnit = {
+		}
+		Width = 160
+	}
+	{
+		Arguments = [
+			{
+				Name = "BotUnit"
+				Type = "unit"
+				Variable = {
+					Class = "Stingray.Flow.InVariableUnit"
+					UseMyUnit = false
+				}
+			}
+			{
+				Name = "TransitionUnit"
+				Type = "unit"
+				Variable = {
+					Class = "Stingray.Flow.InVariableUnit"
+					UseMyUnit = true
+				}
+			}
+			{
+				Name = "BotActor"
+				Type = "actor"
+				Variable = {
+					Class = "Stingray.Flow.InVariableActor"
+				}
+			}
+		]
+		Class = "Stingray.Flow.CustomScriptNode"
+		EnumArguments = [
+		]
+		FlowNodesResource = "global"
+		FlowNodesResourceKey = "flow_nodes_resource"
+		Id = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+		InEvents = [
+			"Enter"
+			"Leave"
+		]
+		IsQuery = false
+		Name = "Bot Nav Transition Collision"
+		NodeLocation = {
+			X = 360
+			Y = 100
+		}
+		OutEvents = [
+			"Out"
+		]
+		Resources = [
+		]
+		ReturnValues = [
+		]
+		Width = 160
+	}
+]

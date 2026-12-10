@@ -1,0 +1,320 @@
+
+
+
+
+
+
+ItemMasterList.unchained_hat_1003 = {
+	item_type = "hat",
+	can_wield = {"bw_unchained"},
+	unit = "units/beings/player/bright_wizard_unchained/headpiece/bw_u_hat_13",
+	template = "bw_hat_no_hair_lock_neck",
+	slot_type = "hat",
+	information_text = "information_text_hat",
+	inventory_icon = "icon_unchained_hat_1003",
+	hud_icon = "hud_icon_default",
+	rarity = "promo",
+	description = "description_unchained_hat_1003",
+	display_name = "display_name_unchained_hat_1003",
+	steam_itemdefid = 146,
+	store_optional_skin = "skin_bw_unchained_1001",
+}
+
+ItemMasterList.ranger_hat_1005 = {
+	item_type = "hat",
+	can_wield = {"dr_ranger"},
+	unit = "units/beings/player/dwarf_ranger_upgraded/headpiece/dr_u_hat_13",
+	template = "dr_helmets_no_ear",
+	slot_type = "hat",
+	information_text = "information_text_hat",
+	inventory_icon = "icon_ranger_hat_1005",
+	hud_icon = "hud_icon_default",
+	rarity = "promo",
+	description = "description_ranger_hat_1005",
+	display_name = "display_name_ranger_hat_1005",
+	steam_itemdefid = 148,
+	store_optional_skin = "skin_dr_ranger_1001",
+}
+
+ItemMasterList.knight_hat_1003 = {
+	item_type = "hat",
+	can_wield = {"es_knight"},
+	unit = "units/beings/player/empire_soldier_knight/headpiece/es_k_hat_14",
+	template = "es_hats_no_ear_lock_neck",
+	slot_type = "hat",
+	information_text = "information_text_hat",
+	inventory_icon = "icon_knight_hat_1003",
+	hud_icon = "hud_icon_default",
+	rarity = "promo",
+	description = "description_knight_hat_1003",
+	display_name = "display_name_knight_hat_1003",
+	steam_itemdefid = 144,
+	store_optional_skin = "skin_es_knight_1001",
+}
+
+ItemMasterList.witchhunter_hat_1003 = {
+	item_type = "hat",
+	can_wield = {"wh_captain"},
+	unit = "units/beings/player/witch_hunter_captain/headpiece/wh_c_hat_12",
+	template = "wh_hats",
+	slot_type = "hat",
+	information_text = "information_text_hat",
+	inventory_icon = "icon_witchhunter_hat_1003",
+	hud_icon = "hud_icon_default",
+	rarity = "promo",
+	description = "description_witchhunter_hat_1003",
+	display_name = "display_name_witchhunter_hat_1003",
+	steam_itemdefid = 142,
+	store_optional_skin = "skin_wh_captain_1001",
+}
+
+ItemMasterList.waywatcher_hat_1004 = {
+    item_type = "hat",
+    can_wield = {"we_waywatcher"},
+    unit = "units/beings/player/way_watcher_upgraded/headpiece/ww_u_hat_14",
+    template = "ww_helmet_jaw",
+    slot_type = "hat",
+    information_text = "information_text_hat",
+    inventory_icon = "icon_waywatcher_hat_1004",
+    hud_icon = "hud_icon_default",
+    rarity = "promo",
+    description = "description_waywatcher_hat_1004",
+	display_name = "display_name_waywatcher_hat_1004",
+	steam_itemdefid = 140,
+	store_optional_skin = "skin_ww_waywatcher_1001",
+}
+
+
+
+ItemMasterList.skin_bw_unchained_1001 = {
+	display_name = "display_name_skin_bw_unchained_1001",
+	description = "description_skin_bw_unchained_1001",
+	name = "skin_bw_unchained_1001",
+	inventory_icon = "icon_skin_bw_unchained_1001",
+	hud_icon = "unit_frame_portrait_bright_wizard",
+	item_type = "skin",
+	temporary_template = "skin_bw_unchained_1001",
+	can_wield = {"bw_unchained"},
+	skin_type = "unit",
+	slot_type = "skin",
+	rarity = "promo",
+	information_text = "information_text_character_skin",
+	item_preview_environment = "unchained_skins_01",
+	steam_itemdefid = 147,
+	store_optional_hat = "unchained_hat_1003",
+}
+
+ItemMasterList.skin_dr_ranger_1001 = {
+	display_name = "display_name_skin_dr_ranger_1001",
+	description = "description_skin_dr_ranger_1001",
+	name = "skin_dr_ranger_1001",
+	inventory_icon = "icon_skin_dr_ranger_1001",
+	hud_icon = "career_dwarf_ranger",
+	item_type = "skin",
+	temporary_template = "skin_dr_ranger_1001",
+	can_wield = {"dr_ranger"},
+	skin_type = "unit",
+	slot_type = "skin",
+	rarity = "promo",
+	information_text = "information_text_character_skin",
+	steam_itemdefid = 149,
+	store_optional_hat = "ranger_hat_1005",
+}
+
+ItemMasterList.skin_es_knight_1001 = {
+	display_name = "display_name_skin_es_knight_1001",
+	description = "description_skin_es_knight_1001",
+	name = "skin_es_knight_1001",
+	inventory_icon = "icon_skin_es_knight_1001",
+	hud_icon = "unit_frame_portrait_empire_soldier",
+	item_type = "skin",
+	temporary_template = "skin_es_knight_1001",
+	can_wield = {"es_knight"},
+	skin_type = "unit",
+	slot_type = "skin",
+	rarity = "promo",
+	information_text = "information_text_character_skin",
+	steam_itemdefid = 145,
+	store_optional_hat = "knight_hat_1003",
+}
+
+ItemMasterList.skin_ww_waywatcher_1001 = {
+	display_name = "display_name_skin_ww_waywatcher_1001",
+	description = "description_skin_ww_waywatcher_1001",
+	name = "skin_ww_waywatcher_1001",
+	inventory_icon = "icon_skin_ww_waywatcher_1001",
+	hud_icon = "unit_frame_portrait_way_watcher",
+	item_type = "skin",
+	temporary_template = "skin_ww_waywatcher_1001",
+	can_wield = {"we_waywatcher"},
+	skin_type = "unit",
+	slot_type = "skin",
+	rarity = "promo",
+	information_text = "information_text_character_skin",
+	item_preview_environment = "waystalker_skins_01",
+	steam_itemdefid = 141,
+	store_optional_hat = "waywatcher_hat_1004",
+}
+
+ItemMasterList.skin_wh_captain_1001 = {
+	display_name = "display_name_skin_wh_captain_1001",
+	description = "description_skin_wh_captain_1001",
+	name = "skin_wh_captain_1001",
+	inventory_icon = "icon_skin_wh_captain_1001",
+	hud_icon = "unit_frame_portrait_witch_hunter",
+	item_type = "skin",
+	temporary_template = "skin_wh_captain_1001",
+	can_wield = {"wh_captain"},
+	skin_type = "unit",
+	slot_type = "skin",
+	rarity = "promo",
+	information_text = "information_text_character_skin",
+	steam_itemdefid = 143,
+	store_optional_hat = "witchhunter_hat_1003",
+}
+
+
+
+
+ItemMasterList.q1_ranger_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "description_q1_ranger_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_ranger_bundle",
+	display_name = "display_name_q1_ranger_bundle",
+	subtitle = "dr_ranger",
+	optional_item_name = true,
+	
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_ranger_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_ranger_bundle",
+	store_bundle_big_image = "gui/1080p/single_textures/store/slideshow/store_slideshow_bundle_q1_ranger_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 817,
+	prio = 1700,
+}
+
+ItemMasterList.q1_waywatcher_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "description_q1_waywatcher_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_waywatcher_bundle",
+	display_name = "display_name_q1_waywatcher_bundle",
+	subtitle = "we_waywatcher",
+	optional_item_name = true,
+	
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_waywatcher_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_waywatcher_bundle",
+	store_bundle_big_image = "gui/1080p/single_textures/store/slideshow/store_slideshow_bundle_q1_waywatcher_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 813,
+	prio = 1800,
+}
+
+ItemMasterList.q1_footknight_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "description_q1_footknight_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_footknight_bundle",
+	display_name = "display_name_q1_footknight_bundle",
+	subtitle = "es_knight",
+	optional_item_name = true,
+	
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_footknight_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_footknight_bundle",
+	store_bundle_big_image = "gui/1080p/single_textures/store/slideshow/store_slideshow_bundle_q1_footknight_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 815,
+	prio = 1900,
+}
+
+ItemMasterList.q1_unchained_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "description_q1_unchained_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_unchained_bundle",
+	display_name = "display_name_q1_unchained_bundle",
+	subtitle = "bw_unchained",
+	optional_item_name = true,
+	
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_unchained_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_unchained_bundle",
+	store_bundle_big_image = "gui/1080p/single_textures/store/slideshow/store_slideshow_bundle_q1_unchained_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 816,
+	prio = 2000,
+}
+
+ItemMasterList.q1_wh_captain_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "description_q1_wh_captain_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_wh_captain_bundle",
+	display_name = "display_name_q1_wh_captain_bundle",
+	subtitle = "wh_captain",
+	optional_item_name = true,
+	
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_wh_captain_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_wh_captain_bundle",
+	store_bundle_big_image = "gui/1080p/single_textures/store/slideshow/store_slideshow_bundle_q1_wh_captain_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 814,
+	prio = 2100,
+}
+
+ItemMasterList.q1_collection_bundle = { 
+	item_type = "bundle",
+	can_wield = {},
+	unit = "",
+	template = "",
+	slot_type = "bundle",
+	information_text = "q1_collection_bundle",
+	inventory_icon = "", 
+	hud_icon = "",
+	rarity = "promo",
+	description = "description_q1_collection_bundle",
+	display_name = "display_name_q1_collection_bundle",
+	subtitle = "five_career_bundle_0001_subtitle",
+	optional_item_name = true,
+	product_layout = "q1_collection_bundle",
+	store_texture_package = "resource_packages/store/bundle_icons/sii_q1_collection_bundle",
+	store_texture = "gui/1080p/single_textures/store_bundle/sii_q1_collection_bundle",
+	bundle_contains = {}, 
+	show_old_price = true,
+	steam_itemdefid = 823,
+	prio = 2200,
+}

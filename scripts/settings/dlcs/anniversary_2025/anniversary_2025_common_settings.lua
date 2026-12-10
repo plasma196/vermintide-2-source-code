@@ -1,0 +1,24 @@
+local settings = DLCSettings.anniversary_2025
+
+settings.item_master_list_file_names = {
+	"scripts/settings/dlcs/anniversary_2025/item_master_list_anniversary_2025",
+}
+
+settings.ui_portrait_frame_settings = {
+	frame_celebration_07 = {
+		{
+			texture = "portrait_frame_celebration_07",
+			color = { 255,255,255,255 },
+			layer = 10,
+		}
+	},
+	frame_apology_2025 = {
+		{ 
+			texture = "portrait_frame_apology_2025",
+			color = {255,255,255,255},
+			size = { 126*0.95, 136*0.95 },
+			offset = {-4,-63, 1},
+			layer = 10,
+		}, 
+	},
+}

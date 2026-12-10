@@ -1,0 +1,94 @@
+local SIZE_X, SIZE_Y = 1920,1080
+local content_margin = 50
+local window_width = 1600
+local window_height = 900
+local_require("scripts/ui/views/deus_menu/ui_widgets_deus")
+local content_width = window_width - content_margin * 2
+
+local scenegraph_definition = {
+	screen = {position = {0,0, UILayer.item_display_popup}, size = {SIZE_X, SIZE_Y}, scale = "fit"},
+	background = {parent = "screen", position = {0,0,1}, size = {0,0}, vertical_alignment = "center", horizontal_alignment = "center",},
+	window = {parent = "background", position = {0,0,2}, size = {window_width, window_height}, vertical_alignment = "center", horizontal_alignment = "center"},
+	window_top_detail = {parent = "window", position = {0,0,6}, size = {45,12}, vertical_alignment = "top", horizontal_alignment = "center"},
+	body_text = {parent = "window", position = {0,-400, 1}, size = {content_width-200, 500}, vertical_alignment = "top", horizontal_alignment = "center"},
+	ok_button = {parent = "window", position = {0,-16,10}, size = {480,42}, vertical_alignment = "bottom", horizontal_alignment = "center"},
+}
+
+local title_text_style = {
+	use_shadow = true,
+	dynamic_font_size = false,
+	word_wrap = true,
+	font_size = 72,
+	upper_case = false,
+	localize = false,
+	font_type = "hell_shark_header",
+	vertical_alignment = "center",
+	horizontal_alignment = "center",
+	text_color = Colors.get_color_table_with_alpha("white", 255),
+	offset = {0,0,2}
+}
+
+local disable_with_gamepad = true
+local widget_definitions = {
+	window_background = UIWidgets.create_simple_texture("icons_placeholder", "window"),
+	window_top_detail = UIWidgets.create_simple_texture("tab_selection_01_bottom", "window_top_detail"),
+	window_frame = UIWidgets.create_frame("window", { scenegraph_definition.window.size[1] + 50, scenegraph_definition.window.size[2] +50 },"menu_frame_11", 5 ),
+	screen_background = UIWidgets.create_simple_rect("screen", {50,0,0,0}),
+	body_text = UIWidgets.create_simple_text("not_assigned", "body_text", nil, nil, title_text_style),
+	ok_button = UIWidgets.create_default_button("ok_button", scenegraph_definition.ok_button.size, nil, nil, "n/a", nil, nil, "button_detail_04",34, disable_with_gamepad)
+}
+
+local animation_definitions = {
+	on_enter = {
+		{
+			name = "fade_in",
+			start_progress = 0.0,
+			end_progress = 0.5,
+			init = function (ui_scenegraph, scenegraph_definition, widgets, params)
+				params.render_settings.alpha_multiplier = 0
+			end,
+			update = function(ui_scenegraph, scenegraph_definition, widgets, progress, params)
+				params.render_settings.alpha_multiplier = math.easeOutCubic(progress)
+			end,
+			on_complete = function(ui_scenegraph, scenegraph_definition, widgets, params)
+			end,
+		}
+	},
+	on_exit = {
+		{
+			name = "fade_out",
+			start_progress = 0.0,
+			end_progress = 0.5,
+			init = function (ui_scenegraph, scenegraph_definition, widgets, params)
+				
+			end,
+			update = function(ui_scenegraph, scenegraph_definition, widgets, progress, params)
+				params.render_settings.alpha_multiplier = 1 - math.easeOutCubic(progress)
+			end,
+			on_complete = function(ui_scenegraph, scenegraph_definition, widgets, params)
+			end,
+		}
+	}
+}
+
+local generic_input_actions = {
+	default = {
+		{
+			priority = 2,
+			input_action = "back",
+			description = "button_ok",
+		},
+	},
+}
+
+return {
+	scenegraph_definition = scenegraph_definition,
+	widget_definitions = widget_definitions,
+	animation_definitions = animation_definitions,
+	generic_input_actions = generic_input_actions
+}
+
+
+
+
+

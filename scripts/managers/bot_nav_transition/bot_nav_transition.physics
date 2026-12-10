@@ -1,0 +1,18 @@
+
+actors = [
+	{
+		enabled = true
+		mass = 0
+		name = "collision"
+		node = "rp_root"
+		shapes = [
+			{
+				material = "default"
+				shape = "g_light"
+				template = "bot_nav_transition_marker"
+				type = "sphere"
+			}
+		]
+		template = "static"
+	}
+]

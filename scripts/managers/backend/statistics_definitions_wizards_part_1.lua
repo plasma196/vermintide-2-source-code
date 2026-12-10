@@ -1,0 +1,16 @@
+local player = StatisticsDefinitions.player
+
+local database_names = {
+	"trail_cog_strike",
+	"trail_shatterer",
+	"trail_sleigher",
+	"trail_beacons_are_lit",
+	"trail_bonfire_watch_tower",
+	"trail_bonfire_river_path",
+	"trail_bonfire_lookout_point",
+}
+
+for i=1, #database_names do
+	local name = database_names[i]
+	player[name] = {value = 0, database_name = name, source = "player_data"}
+end

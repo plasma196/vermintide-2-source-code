@@ -1,0 +1,365 @@
+local breed_data = {
+	
+	base_unit = "units/beings/enemies/chaos_sorcerer_corruptor/chr_chaos_sorcerer_corruptor",
+	animation_sync_rpc = "rpc_sync_anim_state_8",
+	unit_template = "ai_unit_chaos_corruptor_sorcerer",
+	hit_effect_template = "HitEffectsChaosSorcerer",
+	exchange_order = 2,
+	special = true,	
+	race = "chaos",
+
+	
+	behavior = "chaos_tether_sorcerer",
+	initial_is_passive = false,
+	disable_second_hit_ragdoll = true,
+	hit_reaction = "ai_default",
+	death_reaction = "ai_default",
+	proximity_system_check = true,
+	flingable = true,
+	vortexable = false,
+	weapon_reach = 15,
+
+	is_always_spawnable = true,
+	is_resurrectable = false,
+
+	
+	perception = "perception_tether_sorcerer",
+	target_selection = "pick_tether_target",
+	detection_radius = 9999999,
+	minion_detection_radius = 10,
+	infighting = InfightingSettings.small,
+	is_of_interest_func = "is_of_interest_to_corruptor",
+	
+	
+	walk_speed = 0.65,
+	run_speed = 0.65,
+
+	
+	aoe_height = 2.1,
+	aoe_radius = 0.7,
+	radius = 1,
+	player_locomotion_constrain_radius = 0.7,
+	smart_targeting_width = 0.3,
+	smart_targeting_height_multiplier = 2.2, 
+	smart_targeting_outer_width = 0.7,
+	height = 1.8,
+
+	
+	has_inventory = true,
+	default_inventory_template = "chaos_sorcerer",
+	wield_inventory_on_spawn = true,
+	
+	
+	max_health = BreedTweaks.max_health.corruptor_sorcerer, 
+	bloodlust_health = BreedTweaks.bloodlust_health["chaos_special"],
+	stagger_duration = BreedTweaks.stagger_duration.sorcerer,
+	poison_resistance = 100,
+	no_stagger_duration = true,
+	controllable = true,
+	
+	stagger_resistance = 3,
+	diff_stagger_resist = BreedTweaks.diff_stagger_resist.sorcerer,
+	
+	stagger_threshold_light = 0.5,
+	
+	
+	
+	
+	armor_category = 1,
+	hit_mass_count = 8,
+	hit_mass_counts = BreedTweaks.hit_mass_counts.sorcerer,
+
+	
+	is_bot_aid_threat = true,
+	bot_hitbox_radius_approximation = 0.8,
+
+	
+	headshot_coop_stamina_fatigue_type = "headshot_special",
+	threat_value = 8,
+	
+	
+	awards_positive_reinforcement_message = true,
+
+	hitzone_multiplier_types = {
+		head = "headshot",
+	},
+
+	hit_zones = {
+		head = 		{ prio = 1, actors = { "c_head" }, push_actors = { "j_head", "j_spine1" } },
+		neck = 		{ prio = 1, actors = { "c_neck" }, push_actors = { "j_head", "j_spine1" } },
+		torso = 	{ prio = 2, actors = { "c_hips", "c_spine", "c_spine1", "c_leftshoulder", "c_rightshoulder" }, push_actors = { "j_spine1" } },
+		left_arm = 	{ prio = 3, actors = { "c_leftarm", "c_leftforearm", "c_lefthand" }, push_actors = { "j_spine1" } },
+		right_arm = { prio = 3, actors = { "c_rightarm", "c_rightforearm", "c_righthand" }, push_actors = { "j_spine1" } },
+		left_leg = 	{ prio = 3, actors = { "c_leftupleg", "c_leftleg",  "c_leftfoot", "c_lefttoebase" }, push_actors = { "j_leftfoot", "j_rightfoot", "j_hips" } },
+		right_leg = { prio = 3, actors = { "c_rightupleg", "c_rightleg", "c_rightfoot", "c_righttoebase" }, push_actors = { "j_leftfoot", "j_rightfoot", "j_hips" } },
+		full = 		{ prio = 4, actors = { } },
+		afro = 		{ prio = 5, actors = { "h_afro" } },
+	},
+	
+	
+	run_on_spawn = function(unit, ...)
+		return AiBreedSnippets.on_chaos_sorcerer_spawn(unit, ...)
+	end,
+
+	on_weapon_wield = function(unit)
+		Unit.flow_event(unit, "lua_spawn_tether_staff_effect")
+	end,
+
+	
+	
+	death_sound_event = "chaos_sorcerer_corrupt_death",
+	teleport_sound_event = nil,
+	no_summon_sound_for_target = nil, 
+	dialogue_source_name = "chaos_tether_sorcerer",
+
+	target_player_sound_events = {
+		empire_soldier = "chaos_sorcerer_plague_targeting_soldier",
+		dwarf_ranger = "chaos_sorcerer_plague_targeting_dwarf",
+		wood_elf = "chaos_sorcerer_plague_targeting_elf",
+		bright_wizard = "chaos_sorcerer_plague_targeting_wizard",
+		witch_hunter = "chaos_sorcerer_plague_targeting_saltspyre",
+	},
+
+	
+	status_effect_settings = {
+		ignored_statuses = table.set({StatusEffectNames.burning_warpfire, StatusEffectNames.poisoned}),
+		category = "medium",
+	},
+
+	
+	debug_color = { 255, 200, 200 , 0 },
+	disabled = Development.setting("disable_plague_sorcerer") or false,
+	debug_spawn_category = "Specials",
+
+	
+	bone_lod_level = 1,
+
+	
+	smart_object_template = "special",
+	
+	allowed_layers = {
+		ledges = 5,
+		ledges_with_fence = 5,
+		teleporters = 5,
+		jumps = 5,
+		doors = 1.5,
+		planks = 1.5,
+		bot_poison_wind = 2,
+		fire_grenade = 10,
+		bot_ratling_gun_fire = 10,
+		temporary_wall = 0,
+		destructible_wall = 5,
+	},
+
+	
+	custom_death_enter_function = function ( unit, killer_unit, damage_type, death_hit_zone, t )
+		local blackboard = BLACKBOARDS[unit]
+
+		if not Unit.alive(killer_unit) then
+			return 
+		end
+
+		local teleport_at_t = blackboard.teleport_at_t
+
+		if teleport_at_t then
+			QuestSettings.check_corruptor_killed_at_teleport_time( blackboard, teleport_at_t, t, killer_unit )
+		end
+
+		QuestSettings.check_corruptor_killed_while_grabbing( blackboard, killer_unit )
+	end,
+}
+
+Breeds.chaos_tether_sorcerer = table.create_copy(Breeds.chaos_tether_sorcerer, breed_data)
+
+local action_data =
+{
+	spawn = {
+		spawning_effect = "fx/chr_chaos_sorcerer_teleport",
+	},
+	skulk_tether = {
+		close_distance = 10,								
+		preferred_distance = 20,
+		preferred_distance_variance = 5,
+		move_animation = "move_fwd",
+	},
+	grab_attack = {
+		attack_anim = "attack_dementor_start",
+		drag_in_anim = "attack_dementor_drag_in",
+		fatigue_type = "blocked_attack",
+		disable_player_time = math.huge, 
+		unblockable = true,
+		cooldown = 4,
+		dodge_angle = 3.5, 
+		dodge_distance = 1.25, 
+		max_distance_squared = 12*12,
+		min_dodge_angle_squared = 2*2,
+		projectile_speed = 25,
+		damage = 5,	
+		difficulty_damage = {
+			easy = 3,
+			normal = 5,
+			hard = 8,
+			harder = 15,
+			hardest = 25,
+			cataclysm = 30,
+			cataclysm_2 = 40,
+			cataclysm_3 = 50,
+			versus_base = 5,
+		},
+		damage_type = "cutting",
+
+		health_leech = {
+			easy = 2,
+			normal = 2,
+			hard = 5,
+			harder = 10,
+			hardest = 20,
+			cataclysm = 30,
+			cataclysm_2 = 40,
+			cataclysm_3 = 50,
+			versus_base = 2,
+		},
+
+		drain_life_tick_rate = 1.0,
+		projectile_radius = 2.0,
+	},
+	quick_teleport = {
+		teleport_start_anim = "teleport_start",
+		teleport_end_anim = "teleport_end",
+		teleport_effect = "fx/chr_chaos_sorcerer_teleport",
+		teleport_effect_trail = "fx/chr_chaos_sorcerer_teleport_direction",
+		ignore_staggers = {true, true, true, true, true, true},
+	},
+	stagger = {
+		custom_enter_function = function(unit, blackboard, t, action)
+			local stagger_anims
+			blackboard.stagger_ignore_anim_cb = true
+
+			if blackboard.corruptor_grab_stagger then
+				stagger_anims = action.grabbing_stagger_anims[blackboard.stagger_type]
+				blackboard.stagger_time = t + 1
+			else
+				stagger_anims = action.stagger_anims[blackboard.stagger_type]
+			end
+
+			return stagger_anims, "idle"
+		end,
+		custom_exit_function = function(unit, blackboard, t)
+			blackboard.corruptor_grab_stagger = nil
+		end,
+		stagger_anims = {
+			{  
+				fwd = {"stagger_fwd_light"},
+				bwd = {"stagger_bwd_light"},
+				right = {"stagger_left_light"},
+				left = {"stagger_right_light"}
+			},
+			{  
+				fwd = {"stagger_fwd"},
+				bwd = {"stagger_bwd"},
+				right = {"stagger_left"},
+				left = {"stagger_right"}
+			},
+			{  
+				fwd = {"stagger_fwd"},
+				bwd = {"stagger_bwd"},
+				right = {"stagger_left"},
+				left = {"stagger_right"}
+			},
+			{  
+				fwd = {"stagger_fwd_light"},
+				bwd = {"stagger_bwd_light"},
+				right = {"stagger_left_light"},
+				left = {"stagger_right_light"}
+			},
+			{  
+				fwd = {"stagger_fwd_light"},
+				bwd = {"stagger_bwd_light"},
+				right = {"stagger_left_light"},
+				left = {"stagger_right_light"}
+			},
+			{  
+				fwd = {"stagger_fwd_exp"},
+				bwd = {"stagger_bwd_exp"},
+				right = {"stagger_left_exp"},
+				left = {"stagger_right_exp"}
+			},
+			{  
+				fwd = {"stagger_fwd"},
+				bwd = {"stagger_bwd"},
+				right = {"stagger_left"},
+				left = {"stagger_right"}
+			},
+			{  
+				fwd = { },
+				bwd = { },
+				left = { },
+				right = { },
+			},
+			{  
+				fwd = {"stagger_fwd"},
+				bwd = {"stagger_bwd"},
+				right = {"stagger_left"},
+				left = {"stagger_right"}
+			},
+		},
+		grabbing_stagger_anims = {
+			{  
+				fwd = {"stagger_fwd_light_dementor"},
+				bwd = {"stagger_bwd_light_dementor"},
+				right = {"stagger_left_light_dementor"},
+				left = {"stagger_right_light_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_dementor"},
+				bwd = {"stagger_bwd_dementor"},
+				right = {"stagger_left_dementor"},
+				left = {"stagger_right_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_dementor"},
+				bwd = {"stagger_bwd_dementor"},
+				right = {"stagger_left_dementor"},
+				left = {"stagger_right_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_light_dementor"},
+				bwd = {"stagger_bwd_light_dementor"},
+				right = {"stagger_left_light_dementor"},
+				left = {"stagger_right_light_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_light_dementor"},
+				bwd = {"stagger_bwd_light_dementor"},
+				right = {"stagger_left_light_dementor"},
+				left = {"stagger_right_light_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_dementor"},
+				bwd = {"stagger_bwd_dementor"},
+				right = {"stagger_left_dementor"},
+				left = {"stagger_right_dementor"}
+			},
+			{  
+				fwd = {"stagger_fwd_dementor"},
+				bwd = {"stagger_bwd_dementor"},
+				right = {"stagger_left_dementor"},
+				left = {"stagger_right_dementor"}
+			},
+			{  
+				fwd = { },
+				bwd = { },
+				left = { },
+				right = { },
+			},
+			{  
+				fwd = {"stagger_fwd_dementor"},
+				bwd = {"stagger_bwd_dementor"},
+				right = {"stagger_left_dementor"},
+				left = {"stagger_right_dementor"}
+			},
+		}
+	}
+}
+
+BreedActions.chaos_tether_sorcerer = table.create_copy(BreedActions.chaos_tether_sorcerer, action_data)

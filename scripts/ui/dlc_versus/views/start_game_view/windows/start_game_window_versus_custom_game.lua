@@ -1,0 +1,336 @@
+
+
+
+
+
+local definitions = local_require("scripts/ui/dlc_versus/views/start_game_view/windows/definitions/start_game_window_versus_custom_game_definitions")
+
+local scenegraph_definition = definitions.scenegraph_definition
+local widget_definitions = definitions.widgets
+local animation_definitions = definitions.animation_definitions
+
+local selector_input_definition = definitions.selector_input_definition
+
+local START_GAME_INPUT = "refresh_press"
+local SELECTION_INPUT = "confirm_press"
+
+StartGameWindowVersusCustomGame = class(StartGameWindowVersusCustomGame)
+StartGameWindowVersusCustomGame.NAME = "StartGameWindowVersusCustomGame"
+
+function StartGameWindowVersusCustomGame:on_enter(params, offset)
+	print("[StartGameViewWindow] Enter Substate StartGameWindowVersusCustomGame")
+
+	self._parent = params.parent
+	local ingame_ui_context = params.ingame_ui_context
+	self._ingame_ui_context = ingame_ui_context
+	self._ui_renderer = ingame_ui_context.ui_renderer
+	self._ui_top_renderer = ingame_ui_context.ui_top_renderer
+	self._input_manager = ingame_ui_context.input_manager
+	self._statistics_db = ingame_ui_context.statistics_db
+
+	self._mechanism_name = Managers.mechanism:current_mechanism_name()
+	local local_player = Managers.player:local_player()
+	self._stats_id = local_player:stats_id()
+
+	self._render_settings = { snap_pixel_positions = true }
+
+	self._animations = {}
+	self:_create_ui_elements(params, offset)
+
+	self._input_index = params.input_index or 1
+	self:_handle_new_selection(self._input_index)
+
+	self._is_focused = false
+	self._play_button_pressed = false
+
+	self._previous_can_play = nil
+
+	local is_online = not Managers.account:offline_mode()
+	self._is_online = is_online
+
+	if is_online then
+		self._parent:change_generic_actions("default_custom_game")
+	else
+		self._parent:change_generic_actions("offline_custom_game")
+	end
+
+	self:_start_transition_animation("on_enter")
+end
+
+function StartGameWindowVersusCustomGame:_start_transition_animation(animation_name)
+	local params = {
+		render_settings = self._render_settings,
+	}
+
+	local widgets = {}
+	local anim_id = self._ui_animator:start_animation(animation_name, widgets, scenegraph_definition, params)
+	self._animations[animation_name] = anim_id
+end
+
+function StartGameWindowVersusCustomGame:_create_ui_elements(params, offset)
+	local ui_scenegraph = UISceneGraph.init_scenegraph(scenegraph_definition)
+	self._ui_scenegraph = ui_scenegraph
+
+	
+	local widgets = {}
+	local widgets_by_name = {}
+	for name, widget_definition in pairs(widget_definitions) do
+		local widget = UIWidget.init(widget_definition)
+		widgets[#widgets+1] = widget
+		widgets_by_name[name] = widget
+	end
+	self._widgets = widgets
+	self._widgets_by_name = widgets_by_name
+	
+
+	UIRenderer.clear_scenegraph_queue(self._ui_renderer)
+	self._ui_animator = UIAnimator:new(ui_scenegraph, animation_definitions)
+
+	if offset then
+		local window_position = self._ui_scenegraph.window.local_position
+		window_position[1] = window_position[1] + offset[1]
+		window_position[2] = window_position[2] + offset[2]
+		window_position[3] = window_position[3] + offset[3]
+	end
+end
+
+function StartGameWindowVersusCustomGame:on_exit(params)
+	print("[StartGameViewWindow] Exit Substate StartGameWindowVersusCustomGame")
+	self._ui_animator = nil
+
+	if self._play_button_pressed then
+		params.input_index = nil
+	else
+		params.input_index = self._input_index
+	end
+end
+
+function StartGameWindowVersusCustomGame:set_focus(focused)
+	self._is_focused = focused
+end
+
+function StartGameWindowVersusCustomGame:update(dt, t)
+	local gamepad_active = Managers.input:is_device_active("gamepad")
+	self:_update_can_play()
+	self:_update_animations(dt)
+	if self._is_focused then
+		self:_handle_input(dt, t)
+		self:_update_play_button_texture(gamepad_active)
+	end
+	self:_draw(dt)
+end
+
+function StartGameWindowVersusCustomGame:post_update(dt, t)
+end
+
+function StartGameWindowVersusCustomGame:_update_can_play()
+	local can_play = self:_can_play()
+	if self._previous_can_play ~= can_play then
+		self._previous_can_play = can_play
+
+		local play_button = self._widgets_by_name.play_button
+		play_button.content.button_hotspot.disable_button = not can_play
+		play_button.content.disabled = not can_play		
+
+		if can_play then
+			self._parent:set_input_description("play_available")
+		else
+			self._parent:set_input_description(nil)
+		end
+	end
+end
+
+function StartGameWindowVersusCustomGame:_handle_input(dt, t)
+	local parent = self._parent
+	local input_service = parent:window_input_service()
+
+	
+	if input_service:get(SELECTION_INPUT, true) then
+		self:_option_selected(self._input_index, t)
+	end
+
+	
+	local input_index = self._input_index
+	if input_service:get("move_down") then
+		input_index = input_index+1
+	elseif input_service:get("move_up") then
+		input_index = input_index-1
+	end
+	if input_index ~= self._input_index then
+		self:_handle_new_selection(input_index)
+	end
+
+	
+	local widgets_by_name = self._widgets_by_name
+	for i=1, #selector_input_definition do
+		local widget_name = selector_input_definition[i]
+		local widget = widgets_by_name[widget_name]
+
+		local is_selected = widget.content.is_selected
+		if not is_selected and UIUtils.is_button_hover_enter(widget) then
+			self:_handle_new_selection(i)
+		end
+
+		if UIUtils.is_button_pressed(widget) then
+			self:_option_selected(self._input_index, t)
+		end
+	end
+
+	
+	if self:_can_play() then
+		if UIUtils.is_button_hover_enter(widgets_by_name.play_button) then
+			self._parent:play_sound("Play_hud_hover")
+		end
+
+		if input_service:get(START_GAME_INPUT) or UIUtils.is_button_pressed(widgets_by_name.play_button) then
+			self._play_button_pressed = true
+			self:_play()
+		end
+	end
+
+	
+	local consume = true
+	if input_service:get("right_stick_press", consume) and self._is_online then
+		parent:set_window_input_focus("versus_additional_custom_settings")
+	end
+end
+
+function StartGameWindowVersusCustomGame:_can_play()
+	
+	local local_player_peer_id = Managers.player:local_player():network_id()
+	local is_player_alone_in_party, is_party_leader
+	local party = Managers.party:get_local_player_party()
+	local is_player_alone_in_party = party and party.num_used_slots == 1
+	if DEDICATED_SERVER then
+		is_party_leader = Managers.party:client_is_friend_party_leader(local_player_peer_id) or Managers.party:is_leader(local_player_peer_id)
+	else		
+		is_party_leader = Managers.party:is_leader(local_player_peer_id) or self._ingame_ui_context.is_server
+	end
+	local can_play = is_player_alone_in_party or is_party_leader
+	return can_play
+end
+
+function StartGameWindowVersusCustomGame:_play()
+	self._parent:play_sound("Play_vs_hud_play_menu_host_lobby")
+	self._parent:set_layout_by_name("versus_player_hosted_lobby")
+
+	local mission_id = self._parent:get_selected_level_id() or "any"
+	local is_private = self._parent:is_private_option_enabled()
+	local lobby = Managers.state.network:lobby()
+	local search_config = {
+		mission_id =            mission_id,
+		any_level =             mission_id == "any",
+		difficulty =            "versus_base",
+
+		quick_game =            false,
+		private_game =          is_private or false,
+
+		party_lobby_host =      lobby,
+		max_num_players =       GameModeSettings.versus.max_num_players,
+
+		player_hosted =         true,
+		dedicated_server =      false,
+
+		mechanism =             "versus",
+		matchmaking_type =      "custom",
+
+		matchmaking_start_state = "MatchmakingStatePlayerHostedGame",
+	}
+	Managers.matchmaking:find_game(search_config)
+end
+
+function StartGameWindowVersusCustomGame:_option_selected(input_index, t)
+	local parent = self._parent
+	local custom_game_settings = parent:get_custom_game_settings(self._mechanism_name) or parent:get_custom_game_settings("adventure")
+	local selected_widget_name = selector_input_definition[input_index]
+	if selected_widget_name == "mission_setting" then
+		self._parent:set_layout_by_name(custom_game_settings.layout_name)
+	elseif selected_widget_name == "difficulty_setting" then
+		self._parent:set_layout_by_name("difficulty_selection_custom")
+	elseif selected_widget_name == "play_button" then
+		self._play_button_pressed = true
+		self:_play()
+	else
+		ferror("Unknown selector_input_definition: %s", selected_widget_name)
+	end
+end
+
+function StartGameWindowVersusCustomGame:_handle_new_selection(input_index)
+	local widgets_by_name = self._widgets_by_name
+
+	local num_inputs = #selector_input_definition
+	input_index = math.clamp(input_index, 1, num_inputs)
+	local widget_name = selector_input_definition[input_index]
+	local widget = widgets_by_name[widget_name]
+	local widget_content = widget.content
+	if widget_content.disabled then
+		return
+	end
+
+	for i=1, #selector_input_definition do
+		local widget_name = selector_input_definition[i]
+		local widget = widgets_by_name[widget_name]
+		local is_selected = (i==input_index) and self._gamepad_active
+		widget.content.is_selected = is_selected
+	end
+
+	if self._input_index ~= input_index then
+		self._parent:play_sound("play_gui_lobby_button_02_mission_act_click")
+	end
+	
+	self._input_index = input_index
+end
+
+function StartGameWindowVersusCustomGame:_update_animations(dt)
+	local ui_animator = self._ui_animator
+	ui_animator:update(dt)
+
+	local animations = self._animations
+	for animation_name, animation_id in pairs(animations) do
+		if ui_animator:is_animation_completed(animation_id) then
+			ui_animator:stop_animation(animation_id)
+			animations[animation_name] = nil
+		end
+	end
+
+	local widgets_by_name = self._widgets_by_name
+	if not widgets_by_name.play_button.content.button_hotspot.disable_button then
+		UIWidgetUtils.animate_play_button(widgets_by_name.play_button, dt)
+	end
+	
+	
+end
+
+function StartGameWindowVersusCustomGame:_draw(dt)
+	local ui_top_renderer = self._ui_top_renderer
+	local ui_scenegraph = self._ui_scenegraph
+	local input_service = self._parent:window_input_service()
+	local render_settings = self._render_settings
+	local parent_scenegraph_id = nil
+
+	UIRenderer.begin_pass(ui_top_renderer, ui_scenegraph, input_service, dt, parent_scenegraph_id, render_settings)
+	local widgets = self._widgets
+	for i=1, #widgets do
+		local widget = widgets[i]
+		UIRenderer.draw_widget(ui_top_renderer, widget)
+	end
+	UIRenderer.end_pass(ui_top_renderer)
+end
+
+function StartGameWindowVersusCustomGame:_update_play_button_texture(gamepad_active)
+	local widgets_by_name = self._widgets_by_name
+	if self._gamepad_active ~= gamepad_active then
+		self._gamepad_active = gamepad_active
+		if gamepad_active then
+			local input_service = self._parent:window_input_service()
+			local input_action = "refresh"
+			local button_texture_data = UISettings.get_gamepad_input_texture_data(input_service, input_action, gamepad_active)
+			if button_texture_data then
+				widgets_by_name.play_button.content.texture_icon_id = button_texture_data.texture
+			end
+		else
+			widgets_by_name.play_button.content.texture_icon_id = "options_button_icon_quickplay"
+		end
+		self:_handle_new_selection(self._input_index)
+	end
+end

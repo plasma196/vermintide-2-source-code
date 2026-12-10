@@ -1,0 +1,82 @@
+
+nodes = [
+	{
+		id = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+		out_events = {
+			enter = [
+				{
+					event = 0
+					id = "3776a52b-91f1-46be-83bb-36c5da273bf6:0"
+					node = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+				}
+			]
+			leave = [
+				{
+					event = 1
+					id = "3776a52b-91f1-46be-83bb-36c5da273bf6:1"
+					node = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+				}
+			]
+		}
+		out_variables = {
+			touching_actor = {
+				type = "actor"
+			}
+			touching_unit = {
+				type = "unit"
+			}
+		}
+		type = "physics_trigger"
+		variable_values = {
+			actor = "collision"
+		}
+	}
+	{
+		flow_nodes_resource = "global"
+		id = "3776a52b-91f1-46be-83bb-36c5da273bf6"
+		in_variables = {
+			bot_actor = {
+				node = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+				type = "actor"
+				variable = "touching_actor"
+			}
+			bot_unit = {
+				node = "c8d44e39-838e-41e0-a7ff-fd83c88048a5"
+				type = "unit"
+				variable = "touching_unit"
+			}
+			transition_unit = {
+				node = "11111111-2222-3333-4444-555555555555"
+				type = "unit"
+				variable = "unit"
+			}
+		}
+		name = "Bot Nav Transition Collision"
+		query = false
+		return_values = [
+		]
+		type = "custom_script_node"
+		variable_values = {
+		}
+		variables = [
+			{
+				name = "bot_unit"
+				type = "unit"
+			}
+			{
+				name = "transition_unit"
+				type = "unit"
+			}
+			{
+				name = "bot_actor"
+				type = "actor"
+			}
+		]
+	}
+	{
+		id = "11111111-2222-3333-4444-555555555555"
+		type = "unit_spawned"
+		variable_values = {
+		}
+	}
+]

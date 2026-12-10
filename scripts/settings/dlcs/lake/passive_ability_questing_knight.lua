@@ -1,0 +1,251 @@
+PassiveAbilityQuestingKnight = class(PassiveAbilityQuestingKnight)
+
+local NUM_CHALLENGES = 2
+local CHALLENGE_CATEGORY = "questing_knight"
+
+local function has_loot_objective(objective)
+	local level_transition_handler = Managers.level_transition_handler
+	local level_key = level_transition_handler:get_current_level_keys()
+	local level_settings = level_key and LevelSettings[ level_key ]
+	
+	local loot_objectives = level_settings and level_settings.loot_objectives
+	return loot_objectives and loot_objectives[objective] and loot_objectives[objective] > 0
+end
+
+local function only_when_tomes_allowed_and_there_from_the_start()
+	return not Managers.state.game_mode:is_round_started() and has_loot_objective("tome")
+end
+
+local function only_when_grims_allowed_and_there_from_the_start()
+	return not Managers.state.game_mode:is_round_started() and has_loot_objective("grimoire")
+end
+
+local challenge_settings = {
+	default = {
+		possible_challenges = {
+			{type = "kill_elites", reward = "markus_questing_knight_passive_power_level", amount = {1 ,15, 15, 20, 20, 30, 30, 30, 10}},
+			{type = "kill_specials", reward = "markus_questing_knight_passive_attack_speed", amount = {1, 10, 10, 15, 15, 20, 20, 20, 10}},
+			{type = "kill_monsters", reward = "markus_questing_knight_passive_cooldown_reduction", amount = {1, 1, 1, 1, 1, 1, 1, 1, 1}},
+			{type = "find_grimoire", reward = "markus_questing_knight_passive_health_regen", amount = {1, 1, 1, 1, 1, 1, 1, 1, 1}, condition = only_when_grims_allowed_and_there_from_the_start},
+			{type = "find_tome", reward = "markus_questing_knight_passive_damage_taken", amount = {1, 1, 1, 1, 1, 1, 1, 1, 1}, condition = only_when_tomes_allowed_and_there_from_the_start},
+		},
+		side_quest_challenge = {
+			type = "kill_enemies",
+			reward = "markus_questing_knight_passive_strength_potion",
+			amount = {1, 100, 125, 150, 175, 200, 200, 200},
+		},
+	},
+	weave = {
+		possible_challenges = {
+			{type = "kill_elites", reward = "markus_questing_knight_passive_power_level", amount = {1 ,15, 15, 20, 20, 30, 30, 30, 10}},
+			{type = "kill_specials", reward = "markus_questing_knight_passive_attack_speed", amount = {1, 10, 10, 15, 15, 20, 20, 20, 10}},
+			{type = "kill_monsters", reward = "markus_questing_knight_passive_cooldown_reduction", amount = {1, 1, 1, 1, 1, 1, 1, 1, 1}},
+		},
+		side_quest_challenge = {
+			type = "kill_enemies",
+			reward = "markus_questing_knight_passive_strength_potion",
+			amount = {1, 100, 125, 150, 175, 200, 200, 200},
+		},
+	},
+	versus = {
+		always_reset_quest_pool = true,
+		possible_challenges = {
+			{type = "kill_specials",	reward = "markus_questing_knight_passive_damage_taken",	amount = {14, 16, 18, 20, 22, 24, 26, 28, 30}},
+			{type = "kill_elites",		reward = "markus_questing_knight_passive_power_level",	amount = {6, 8, 10, 12, 14, 16, 18, 20, 22}},
+			{type = "kill_monsters",	reward = "markus_questing_knight_passive_power_level",	amount = {1, 1, 1, 1, 1, 1, 1, 1, 1}},
+			{type = "kill_enemies",		reward = "markus_questing_knight_passive_attack_speed",	amount = {30, 35, 40, 45, 50, 55, 60, 65, 70}},
+		},
+		side_quest_challenge = {
+			type = "kill_enemies",
+			reward = "markus_questing_knight_passive_strength_potion",
+			amount = {30, 35, 40, 45, 50, 55, 60, 65, 70},
+		},
+	},
+}
+
+for _, dlc in pairs(DLCSettings) do
+	if dlc.questing_knight_challenges then
+		table.merge_recursive(challenge_settings, dlc.questing_knight_challenges)
+	end
+end
+
+function PassiveAbilityQuestingKnight:init(extension_init_context, unit, extension_init_data, ability_init_data)
+	self._owner_unit = unit
+	self._player = extension_init_data.player
+	self._is_server = extension_init_context.is_server
+	self._player_unique_id = extension_init_data.player:unique_id()
+
+	self._quest_seed = Managers.mechanism:get_level_seed()
+	if Managers.mechanism:current_mechanism_name() == "versus" then
+		local current_set = Managers.mechanism:game_mechanism():get_current_set()
+		self._quest_seed = self._quest_seed + current_set
+	end
+end
+
+function PassiveAbilityQuestingKnight:extensions_ready(world, unit)
+	if not self._is_server then
+		return
+	end
+
+	local level_transition_handler = Managers.level_transition_handler
+	local level_key = level_transition_handler:get_current_level_keys()
+	local level_settings = level_key and LevelSettings[ level_key ]
+	local is_hub_level = level_settings and level_settings.hub_level
+
+	if is_hub_level then
+		return
+	end
+
+	self._is_hub_level = is_hub_level
+
+	local difficulty = Managers.state.difficulty:get_difficulty()
+	self._difficulty_rank = DifficultySettings[difficulty].rank
+
+	self._buff_extension = ScriptUnit.extension(unit, "buff_system")
+	self._talent_extension = ScriptUnit.extension(unit, "talent_system")
+	self:_create_quests()
+	self:_register_events()
+end
+
+function PassiveAbilityQuestingKnight:_create_quests()
+	if not self._talent_extension:initial_talent_synced() then
+		self:_delay_quest_creation() 
+		return
+	end
+
+	local challenge_manager = Managers.venture.challenge
+	local player_unique_id = self._player_unique_id
+	local status = Managers.party:get_status_from_unique_id(player_unique_id)
+	local health_state = status.game_mode_data.health_state
+	local respawning = health_state == "respawning"
+	
+	if not respawning and self:_always_reset_quest_pool() then
+		challenge_manager:remove_filtered_challenges(CHALLENGE_CATEGORY, player_unique_id)
+	end
+
+	local passive_challenges = challenge_manager:get_challenges_filtered({}, CHALLENGE_CATEGORY, player_unique_id)
+	local num_existing_challenges = #passive_challenges
+
+	if num_existing_challenges > 0 then
+		
+		for i=1, num_existing_challenges do
+			passive_challenges[i]:set_paused(false)
+		end
+	else
+		local completed_challenges = challenge_manager:get_completed_challenges_filtered({}, CHALLENGE_CATEGORY, player_unique_id)
+		if #completed_challenges == 0 then
+			local challenge_list = self:_generate_quest_pool()
+			self:_start_quest_from_pool(challenge_list, NUM_CHALLENGES)
+
+			if self._talent_extension:has_talent("markus_questing_knight_passive_additional_quest") then
+				self:_start_quest_from_pool(challenge_list, 1)
+			end
+
+			if self._talent_extension:has_talent("markus_questing_knight_passive_side_quest") then
+				local side_quest_challenge = self:_get_side_quest_challenge()
+				challenge_manager:add_challenge(side_quest_challenge.type, true, CHALLENGE_CATEGORY, side_quest_challenge.reward, player_unique_id, side_quest_challenge.amount[self._difficulty_rank])
+			end
+		end
+	end
+end
+
+function PassiveAbilityQuestingKnight:_generate_quest_pool()
+	local challenge_list = table.clone(self:_get_possible_challenges())
+	table.shuffle(challenge_list, self._quest_seed)
+	return challenge_list
+end
+
+function PassiveAbilityQuestingKnight:_get_possible_challenges()
+	local game_mode_name = Managers.state.game_mode:game_mode_key()
+	local settings = challenge_settings[game_mode_name] or challenge_settings.default
+	local possible_challenges = settings.possible_challenges
+	fassert(possible_challenges, "[PassiveAbilityQuestingKnight] possible_challenges not defined for the current game mode")
+
+	local filtered_challenges = {}
+
+	for possible_challenges_index = 1, #possible_challenges do
+		local possible_challenge = possible_challenges[possible_challenges_index]
+
+		if not possible_challenge.condition or possible_challenge.condition() then
+			filtered_challenges[#filtered_challenges + 1] = possible_challenge
+		end
+	end
+
+	return filtered_challenges
+end
+
+function PassiveAbilityQuestingKnight:_get_side_quest_challenge()
+	local game_mode_name = Managers.state.game_mode:game_mode_key()
+	local settings = challenge_settings[game_mode_name] or challenge_settings.default
+	local side_quest_challenge = settings.side_quest_challenge
+	fassert(side_quest_challenge, "[PassiveAbilityQuestingKnight] side_quest_challenge not defined for the current game mode")
+
+	return side_quest_challenge
+end
+
+function PassiveAbilityQuestingKnight:_always_reset_quest_pool()
+	local game_mode_name = Managers.state.game_mode:game_mode_key()
+	local settings = challenge_settings[game_mode_name] or challenge_settings.default
+	return settings.always_reset_quest_pool or false
+end
+
+function PassiveAbilityQuestingKnight:_start_quest_from_pool(quest_pool, num_to_start)
+	local challenge_manager = Managers.venture.challenge
+	local difficulty_rank = self._difficulty_rank
+	local num_available_challenges = #quest_pool
+	for i=1, num_to_start do
+		if num_available_challenges == 0 then
+			print("PassiveAbilityQuestingKnight: Not enought challenges, requested", num_to_start)
+			break
+		end
+
+		local challenge_to_add = quest_pool[num_available_challenges]
+		local challenge_reward = challenge_to_add.reward
+		if self._talent_extension:has_talent("markus_questing_knight_passive_improved_reward") then
+			challenge_reward = challenge_reward .. "_improved"
+		end
+		challenge_manager:add_challenge(challenge_to_add.type, false, "questing_knight", challenge_reward, self._player_unique_id, challenge_to_add.amount[difficulty_rank])
+		table.remove(quest_pool, num_available_challenges)
+		num_available_challenges = num_available_challenges - 1
+	end
+end
+
+function PassiveAbilityQuestingKnight:_delay_quest_creation()
+	Managers.state.event:register(self, "on_initial_talents_synced", "on_initial_talents_synced")
+end
+
+function PassiveAbilityQuestingKnight:on_initial_talents_synced(talent_extension)
+	if self._talent_extension == talent_extension then
+		if not self._is_server or self._is_hub_level then
+			return
+		end
+
+		Managers.state.event:unregister("on_initial_talents_synced", self)
+		self:_create_quests()
+	end
+end
+
+function PassiveAbilityQuestingKnight:destroy()
+	self:_unregister_events()
+end
+
+function PassiveAbilityQuestingKnight:_register_events()
+	
+	if Managers.mechanism:current_mechanism_name() == "versus" then
+		Managers.state.event:register(self, "on_talents_changed", "on_talents_changed")
+	end
+end
+
+function PassiveAbilityQuestingKnight:on_talents_changed(unit, talent_extension)
+	if self._talent_extension == talent_extension then
+		self:_create_quests()
+	end
+end
+
+function PassiveAbilityQuestingKnight:_unregister_events()
+	local event_manager = Managers.state.event
+	if event_manager then
+		Managers.state.event:unregister("on_talents_changed", self)
+		Managers.state.event:unregister("on_initial_talents_synced", self)
+	end
+end

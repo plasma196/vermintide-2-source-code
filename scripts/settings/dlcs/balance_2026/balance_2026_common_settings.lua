@@ -1,0 +1,1 @@
+local settings = DLCSettings.balance_2026

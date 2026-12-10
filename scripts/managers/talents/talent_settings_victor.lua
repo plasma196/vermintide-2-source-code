@@ -1,0 +1,3513 @@
+local buff_perks = require("scripts/unit_extensions/default_player_unit/buffs/settings/buff_perk_names")
+
+local buff_tweak_data = {
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+
+	
+	victor_zealot_ability_cooldown_on_hit = {
+		bonus = 0.5,
+	},
+	victor_zealot_ability_cooldown_on_damage_taken = {
+		bonus = 0.2,
+	},
+
+	
+	victor_zealot_activated_ability = {
+		multiplier = 0.25,
+		duration = 5,
+	},
+
+	
+	victor_zealot_passive_increased_damage = {
+		chunk_size = 25,
+	},
+	victor_zealot_passive_damage = {
+		multiplier = 0.05,
+		description_stacks = 6,
+	},
+
+
+
+
+
+
+	
+	victor_zealot_invulnerability_cooldown = {
+		duration = 120,
+	},
+	victor_zealot_invulnerability_on_lethal_damage_taken = {
+		multiplier = -1.0,
+		duration = 5,
+	},
+
+
+	
+
+	
+	victor_zealot_reaper = {
+	},
+	victor_zealot_bloodlust = {
+	},
+	victor_zealot_conqueror = {
+	},
+
+	
+	victor_zealot_crit_count = {
+		buff_on_stacks = 5,
+	},
+	victor_zealot_power = {
+		multiplier = 0.05,
+	},
+	victor_zealot_attack_speed_on_health_percent_buff = {
+		multiplier = 0.1,
+		max_stacks = 2
+	},
+	victor_zealot_attack_speed_on_health_percent = {
+		threshold_1 = 0.5,
+		threshold_2 = 0.2,
+	},
+
+
+
+
+
+
+
+
+
+	
+	victor_zealot_passive_move_speed_buff = {
+		multiplier = 1.05,
+	},
+	victor_zealot_passive_healing_received_buff = {
+		multiplier = 0.15, 
+
+	},
+	victor_zealot_passive_damage_taken_buff = {
+		multiplier = -0.05,
+	},
+
+	
+	victor_zealot_move_speed_on_damage_taken_buff = {
+		multiplier = 1.3,
+		duration = 2,
+	},
+	victor_zealot_reduced_damage_taken_buff = {
+		multiplier = -0.1,
+	},
+	
+	
+
+
+
+
+
+
+	victor_zealot_activated_ability_power_on_hit_buff = {
+		multiplier = 0.02,
+
+		duration = 5,
+		max_stacks = 10,
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	victor_zealot_activated_ability_cooldown_stack_on_hit_buff = {
+		cooldown_amount = 0.05,
+		max_stacks = 10
+	},
+
+	
+	
+	
+	
+	
+	
+	
+	victor_bountyhunter_ability_cooldown_on_hit = {
+		bonus = 0.25,
+	},
+	victor_bountyhunter_ability_cooldown_on_damage_taken = {
+		bonus = 0.3,
+	},
+
+	
+
+	
+	victor_bountyhunter_passive_crit_buff = {
+		bonus = 1, 
+	},
+	victor_bountyhunter_passive_crit_cooldown = {
+
+		duration = 12, 
+	},
+	
+	victor_bountyhunter_reduce_passive_cooldown_on_melee_kill = {
+		bonus = 3,
+	},
+	
+
+	
+	victor_bountyhunter_passive_reload_speed = {
+		multiplier = -0.2,
+	},
+
+	victor_bountyhunter_passive_increased_ammunition = {
+		multiplier = 0.5,
+	},
+
+	
+	
+	victor_bountyhunter_regrowth = {},
+	victor_bountyhunter_bloodlust = {},
+	victor_bountyhunter_conqueror = {},
+
+	
+	victor_bountyhunter_melee_damage_on_no_ammo_buff = {
+		multiplier = 0.25,
+	},
+	victor_bountyhunter_power_level_on_clip_size_buff = {
+
+		multiplier = 0.004, 
+	},
+	victor_bountyhunter_attack_speed_on_no_ammo_buff = {
+		multiplier = 0.15,
+		duration = 10,
+	},
+	victor_bountyhunter_power_on_no_ammo_buff = {
+		multiplier = 0.15,
+		duration = 10,
+	},
+	victor_bountyhunter_blessed_melee_damage_buff = {
+		multiplier = 0.15,
+		presentation_stacks = 6,
+	},
+	victor_bountyhunter_blessed_ranged_damage_buff = {
+		multiplier = 0.15,
+		presentation_stacks = 6,
+	},
+
+	
+	victor_bountyhunter_passive_reduced_cooldown = {
+
+		duration = 5, 
+	},
+
+	
+	victor_bountyhunter_party_movespeed_on_ranged_crit_buff = {
+		duration = 10,
+		multiplier = 1.1,
+	},
+	
+	victor_bountyhunter_party_crit_on_melee_crit_damage_buff = {
+		duration = 10,
+		multiplier = 0.40,
+	},
+	
+	victor_bountyhunter_restore_ammo_on_elite_kill = {
+
+		ammo_bonus_fraction = 0.3, 
+	},
+	victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_buff = {
+		multiplier = -0.01,
+		max_stacks = 30,
+	},
+
+	
+	victor_bountyhunter_activated_ability_passive_cooldown_reduction = {
+		cooldown = 10,
+		multiplier = 0.20,
+	},
+	
+	victor_bountyhunter_activated_ability_ammo_on_kill = {
+		bonus = 1, 
+		ammo_multipler = 0.04,
+		cooldown_reduction = 0.02,
+		elite_multiplier = 2,
+	},
+	
+
+
+
+
+
+
+
+
+	
+	victor_bountyhunter_activated_ability_blast_shotgun_double_buff = {
+		duration = 5,
+		pellets = 30, 
+	},
+	victor_bountyhunter_activated_ability_blast_shotgun_double_buff_remove = {
+		bonus = 0.5,
+	},
+	
+	victor_bountyhunter_activated_ability_railgun = {
+		multiplier = 0.6,
+	},
+	victor_bountyhunter_activated_ability_reset_cooldown_on_stacks = {
+		multiplier = 0.02,
+	},
+	victor_bountyhunter_activated_ability_reset_cooldown_on_stacks_buff = {
+		max_stacks = 25,
+		multiplier = 0.02,
+	},
+
+	
+	
+	
+	
+	
+	
+		
+	
+	victor_witchhunter_ability_cooldown_on_hit = {
+		bonus = 0.5,
+	},
+	victor_witchhunter_ability_cooldown_on_damage_taken = {
+		bonus = 0.2,
+	},
+
+	
+
+	
+	victor_witchhunter_passive_debuff = { 
+		multiplier = 0.2, 
+	},
+
+	
+	victor_witchhunter_passive_block_cost_reduction = {
+		multiplier = -1,
+	},
+
+	victor_witchhunter_headshot_multiplier_increase = {
+		multiplier = 0.25,
+	},
+	victor_witchhunter_activated_ability_crit_buff = {
+		bonus = 0.25,
+		duration = 6,
+		max_stacks = 1,
+	},
+	victor_witchhunter_passive_crit_chance = {
+		bonus = 0.05,
+	},
+
+	
+	
+	victor_witchhunter_regrowth = {
+	},
+	victor_witchhunter_reaper = {
+	},
+	victor_witchhunter_conqueror = {
+	},
+
+	
+	
+	victor_witchhunter_guaranteed_crit_on_timed_block_buff = {
+		bonus = 1,
+		duration = 2,
+	},
+	
+
+
+
+
+
+
+
+
+
+
+
+	victor_witchhunter_headshot_damage_increase = {
+		multiplier = 0.5,
+	},
+
+	
+	victor_witchhunter_ping_target_crit_chance = {
+		duration = 5,
+		bonus = 0.05,
+	},
+	victor_witchhunter_attack_speed_on_enemy_pinged_buff = {
+		duration = 15,
+		multiplier = 0.10,
+	},
+	victor_witchhunter_improved_damage_taken_ping = {
+		duration = 5,
+		multiplier = 0.05,
+	},
+
+
+
+
+
+
+
+
+
+
+
+	
+	victor_witchhunter_max_ammo = {
+		multiplier = 0.30,
+	},
+	victor_witchhunter_stamina_regen_on_push_buff = {
+		multiplier = 0.40,
+		duration = 2,
+	},
+	victor_witchhunter_dodge_range = {
+		multiplier = 1.2,
+	},
+	victor_witchhunter_dodge_speed = {
+		multiplier = 1.2,
+	},
+	
+	
+	victor_witchhunter_activated_ability_guaranteed_crit_self_buff = {
+		bonus = 1,
+		duration = 6,
+	},
+	victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit = {
+		required_targets = 10,
+		cooldown_reduction = 0.4,
+	},
+}
+
+
+
+
+
+
+
+TalentBuffTemplates = TalentBuffTemplates or {}
+TalentBuffTemplates.witch_hunter = {
+
+	
+	
+	
+	
+	
+	
+
+	victor_zealot_ability_cooldown_on_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "reduce_activated_ability_cooldown",
+			}
+		}
+	},
+	victor_zealot_ability_cooldown_on_damage_taken = {
+		buffs = {
+			{
+				event = "on_damage_taken",
+				buff_func = "reduce_activated_ability_cooldown_on_damage_taken",
+			}
+		}
+	},
+	victor_zealot_passive_increased_damage = {
+		buffs = {
+			{
+				buff_to_add = "victor_zealot_passive_damage",
+				update_func = "activate_buff_stacks_based_on_health_chunks",
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_damage = {
+		buffs = {
+			{
+				icon = "victor_zealot_passive",
+				stat_buff = "power_level",
+				max_stacks = 6,
+			},
+		}
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	victor_zealot_passive_uninterruptible_heavy = {
+		buffs = {
+			{
+				perks = { buff_perks.uninterruptible_heavy }
+			},
+		}
+	},
+	victor_zealot_invulnerability_cooldown = {
+		buffs = {
+			{
+				icon = "victor_zealot_passive_invulnerability",
+				is_cooldown = true,
+				duration_end_func = "add_buff_local",
+				buff_to_add = "victor_zealot_gain_invulnerability_on_lethal_damage_taken",
+				max_stacks = 1,
+				refresh_durations = true,
+			},
+		}
+	},
+	victor_zealot_gain_invulnerability_on_lethal_damage_taken = {
+		buffs = {
+			{
+				icon = "victor_zealot_passive_invulnerability",
+				event = "on_damage_taken",
+				buff_to_add = "victor_zealot_invulnerability_on_lethal_damage_taken",
+				buff_func = "victor_zealot_gain_invulnerability",
+				proc_weight = 5,
+				remove_on_proc = true,
+				max_stacks = 1,
+			},
+		}
+	},
+	victor_zealot_invulnerability_on_lethal_damage_taken = {
+		activation_effect = "fx/screenspace_potion_03",
+		activation_sound = "hud_gameplay_stance_tank_activate",
+		deactivation_sound = "hud_gameplay_stance_deactivate",
+		buffs = {
+			{
+				icon = "victor_zealot_passive_invulnerability",
+				priority_buff = true,
+				stat_buff = "damage_taken",
+				max_stacks = 1,
+				remove_buff_func = "add_victor_zealot_invulnerability_cooldown",
+				perks = { buff_perks.ignore_death },
+			},
+		}
+	},
+	victor_zealot_activated_ability = {
+		buffs = {
+			{
+				priority_buff = true,
+				icon = "victor_zealot_activated_ability",
+				remove_buff_func = "end_zealot_activated_ability",
+				stat_buff = "attack_speed",
+				perks = { buff_perks.victor_zealot_activated_ability },
+				max_stacks = 1,
+
+			}
+		},
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	victor_zealot_reaper = {
+		buffs = {
+			{
+				name = "reaper",
+				event = "on_player_damage_dealt",
+				buff_func = "heal_damage_targets_on_melee",
+				bonus = 0.25,
+				multiplier = -0.05,
+				max_targets = 5,
+				perks = { buff_perks.linesman_healing },
+			},
+		}
+	},
+	victor_zealot_bloodlust = {
+		buffs = {
+			{
+				name = "bloodlust",
+				event = "on_kill",
+				buff_func = "heal_percentage_of_enemy_hp_on_melee_kill",
+				multiplier = 0.45,
+				heal_cap = 0.25,
+				perks = { buff_perks.smiter_healing },
+			},
+		}
+	},
+	victor_zealot_conqueror = {
+		buffs = {
+			{
+				name = "conqueror",
+				event = "on_healed_consumeable",
+				buff_func = "heal_other_players_percent_at_range",
+				multiplier = 0.2,
+				range = 10,
+			},
+		}
+	},
+
+	
+
+	victor_zealot_crit_count = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "add_buff_on_first_target_hit",
+				buff_to_add = "victor_zealot_counter_buff",
+			}
+		},
+	},
+	victor_zealot_counter_buff = {
+		buffs = {
+			{
+				max_stacks = 5,
+				icon = "victor_zealot_crit_count",
+				is_cooldown = true,
+				max_stack_data = {
+					buffs_to_add = {"victor_zealot_crit_count_buff"},
+				},
+				on_max_stacks_func = "add_remove_buffs",
+				reset_on_max_stacks = true,
+			}
+		},
+	},
+	victor_zealot_crit_count_buff = {
+		buffs = {
+			{
+				event = "on_critical_action",
+				buff_func = "dummy_function",
+				remove_on_proc = true,
+				priority_buff = true,
+				perks = { buff_perks.guaranteed_crit },
+				icon = "victor_zealot_crit_count",
+				max_stacks = 1,
+			}
+		},
+	},
+	victor_zealot_power = {
+		buffs = {
+			{
+				stat_buff = "power_level",
+				max_stacks = 1,
+			}
+		},
+	},
+	victor_zealot_attack_speed_on_health_percent = {
+		buffs = {
+			{
+				update_func = "victor_zealot_activate_buff_stacks_based_on_health_percent",
+				buff_to_add = "victor_zealot_attack_speed_on_health_percent_buff",
+			}
+		},
+	},
+	victor_zealot_attack_speed_on_health_percent_buff = {
+		buffs = {
+			{
+				stat_buff = "attack_speed",
+				icon = "victor_zealot_attack_speed_on_health_percent",
+				multiplier = 0.1,
+			}
+		},
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	victor_zealot_passive_move_speed = {
+		buffs = {
+			{
+				buff_to_add = "victor_zealot_passive_move_speed_buff",
+				update_func = "activate_buff_stacks_based_on_health_chunks",
+				chunk_size = 25,
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_move_speed_buff = {
+		buffs = {
+			{
+				apply_buff_func = "apply_movement_buff",
+				remove_buff_func = "remove_movement_buff",
+				path_to_movement_setting_to_modify = { "move_speed" },
+				icon = "victor_zealot_passive_move_speed",
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_healing_received = {
+		buffs = {
+			{
+				buff_to_add = "victor_zealot_passive_healing_received_buff",
+				update_func = "activate_buff_stacks_based_on_health_chunks",
+				chunk_size = 25,
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_healing_received_buff = {
+		buffs = {
+			{
+				stat_buff = "healing_received",
+				icon = "victor_zealot_passive_healing_received",
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_damage_taken = {
+		buffs = {
+			{
+				buff_to_add = "victor_zealot_passive_damage_taken_buff",
+				update_func = "activate_buff_stacks_based_on_health_chunks",
+				chunk_size = 25,
+				max_stacks = 6,
+			},
+		}
+	},
+	victor_zealot_passive_damage_taken_buff = {
+		buffs = {
+			{
+				stat_buff = "damage_taken",
+				icon = "victor_zealot_passive_damage_taken",
+				max_stacks = 6
+			},
+		}
+	},
+
+	
+	victor_zealot_move_speed_on_damage_taken = {
+		buffs = {
+			{
+				perks = { buff_perks.no_moveslow_on_hit },
+				event = "on_damage_taken",
+				buff_to_add = "victor_zealot_move_speed_on_damage_taken_buff",
+				buff_func = "add_buff_on_enemy_damage_taken",
+			},
+		}
+	},
+	victor_zealot_move_speed_on_damage_taken_buff = {
+		buffs = {
+			{
+				apply_buff_func = "apply_movement_buff",
+				remove_buff_func = "remove_movement_buff",
+				path_to_movement_setting_to_modify = { "move_speed" },
+				multiplier = 1.5,
+				icon = "victor_zealot_move_speed_on_damage_taken",
+				max_stacks = 1,
+				refresh_durations = true,
+			},
+		}
+	},
+	victor_zealot_max_stamina_on_damage_taken = {
+		buffs = {
+			{
+				event = "on_damage_taken",
+				buff_func = "restore_stamina_on_enemy_damage_taken",
+			},
+		}
+	},
+	victor_zealot_reduced_damage_taken_buff = {
+		buffs = {
+			{
+				stat_buff = "damage_taken",
+				multiplier = -0.1,
+			},
+		}
+	},
+	
+	
+	victor_zealot_activated_ability_power_on_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "add_buff",
+				buff_to_add = "victor_zealot_activated_ability_power_on_hit_buff",
+				duration = 5,
+			}
+		},
+	},
+	victor_zealot_activated_ability_power_on_hit_buff = {
+		buffs = {
+			{
+				stat_buff = "power_level",
+				icon = "victor_zealot_activated_ability_power_on_hit",
+				refresh_durations = true,
+			},
+		}
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	victor_zealot_activated_ability_ignore_death = {
+		activation_effect = "fx/screenspace_potion_03",
+		activation_sound = "hud_gameplay_stance_tank_activate",
+		deactivation_sound = "hud_gameplay_stance_deactivate",
+		buffs = {
+			{
+				icon = "victor_zealot_activated_ability_ignore_death",
+				max_stacks = 1,
+				duration = 5,
+				perks = { buff_perks.ignore_death },
+			},
+		}
+	},
+	victor_zealot_activated_ability_cooldown_stack_on_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "add_buff",
+				buff_to_add = "victor_zealot_activated_ability_cooldown_stack_on_hit_buff",
+				duration = 5,
+			}
+		},
+	},
+	victor_zealot_activated_ability_cooldown_stack_on_hit_buff = {
+		buffs = {
+			{
+				icon = "victor_zealot_activated_ability_cooldown_stack_on_hit",
+				refresh_durations = true,
+				remove_buff_func = "reduce_cooldown_percent",
+				duration = 5,
+				use_original_max = true
+			},
+		}
+	},
+	
+	
+	
+	
+	
+	
+	
+	
+	victor_bountyhunter_ability_cooldown_on_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "reduce_activated_ability_cooldown",
+			}
+		}
+	},
+	victor_bountyhunter_ability_cooldown_on_damage_taken = {
+		buffs = {
+			{
+				event = "on_damage_taken",
+				buff_func = "reduce_activated_ability_cooldown_on_damage_taken",
+			}
+		}
+	},
+	victor_bountyhunter_passive_crit_buff = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_passive",
+				stat_buff = "critical_strike_chance_ranged",
+				max_stacks = 1,
+			}
+		},
+	},
+	victor_bountyhunter_passive_crit_buff_removal = {
+		buffs = {
+			{
+				event = "on_critical_action",
+				buff_func = "remove_victor_bountyhunter_passive_crit_buff",
+			}
+		},
+	},
+	victor_bountyhunter_passive_crit_cooldown = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_passive",
+				is_cooldown = true,
+				duration_end_func = "add_buff_local",
+				buff_to_add = "victor_bountyhunter_passive_crit_buff",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		},
+	},
+	victor_bountyhunter_passive_reload_speed = {
+			buffs = {
+			{
+				stat_buff = "reload_speed"
+			},
+		}
+	},
+	victor_bountyhunter_passive_increased_ammunition = {
+		buffs = {
+			{
+				stat_buff = "total_ammo",
+			}
+		},
+	},
+	
+	victor_bountyhunter_reduce_passive_cooldown_on_melee_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bountyhunter_reduce_passive_cooldown_on_melee_kill",
+			},
+		},
+	},
+	
+	victor_bountyhunter_reload_on_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bounty_hunter_reload_on_kill",
+			}
+		},
+	},
+
+
+	
+	
+	victor_bountyhunter_regrowth = {
+		buffs = {
+			{
+				name = "regrowth",
+				event = "on_hit",
+				buff_func = "heal_finesse_damage_on_melee",
+				bonus = 2,
+				perks = { buff_perks.ninja_healing },
+			},
+		}
+	},
+	victor_bountyhunter_conqueror = {
+		buffs = {
+			{
+				name = "conqueror",
+				event = "on_healed_consumeable",
+				buff_func = "heal_other_players_percent_at_range",
+				multiplier = 0.2,
+				range = 10,
+			},
+		}
+	},
+	victor_bountyhunter_bloodlust = {
+		buffs = {
+			{
+				name = "bloodlust",
+				event = "on_kill",
+				buff_func = "heal_percentage_of_enemy_hp_on_melee_kill",
+				multiplier = 0.45,
+				heal_cap = 0.25,
+				perks = { buff_perks.smiter_healing },
+			},
+		}
+	},
+	victor_bountyhunter_reaper = {
+		buffs = {
+			{
+				name = "reaper",
+				event = "on_player_damage_dealt",
+				buff_func = "heal_damage_targets_on_melee",
+				bonus = 0.25,
+				multiplier = -0.05,
+				max_targets = 5,
+				perks = { buff_perks.linesman_healing },
+			},
+		}
+	},
+
+	
+	victor_bountyhunter_increased_melee_damage_on_no_ammo_add = {
+		buffs = {
+			{
+				buffs_to_add = {"victor_bountyhunter_attack_speed_on_no_ammo_buff", "victor_bountyhunter_power_on_no_ammo_buff"},
+				event = "on_ammo_clip_used",
+				buff_func = "add_buff_on_out_of_ammo",
+			},
+		},
+	},
+	victor_bountyhunter_attack_speed_on_no_ammo_buff = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_melee_damage_on_no_ammo",
+				name = "bardin_slayer_frenzy",
+				stat_buff = "attack_speed_melee",
+				max_stacks = 1,
+				refresh_durations = true,
+			},
+		},
+	},
+	victor_bountyhunter_power_on_no_ammo_buff = {
+		buffs = {
+			{
+				priority_buff = true,
+				stat_buff = "power_level_melee",
+				max_stacks = 1,
+				refresh_durations = true,
+			},
+		},
+	},
+
+	victor_bountyhunter_debuff_defence_on_crit = {
+		buffs = {
+			{
+				event = "on_critical_hit",
+				buff_to_add = "defence_debuff_enemies",
+				buff_func = "on_hit_debuff_enemy_defence",
+			},
+		}
+	},
+	victor_bountyhunter_power_level_on_clip_size = {
+		buffs = {
+			{
+				update_func = "activate_buff_stacks_based_on_clip_size",
+				buff_to_add = "victor_bountyhunter_power_level_on_clip_size_buff",
+				remove_buff_func = "remove_buff_stacks_based_on_clip_size",
+				
+			}
+		},
+	},
+	victor_bountyhunter_power_level_on_clip_size_buff = {
+		buffs = {
+			{
+				stat_buff = "power_level_ranged",
+				icon = "victor_bountyhunter_power_level_on_clip_size",
+
+				max_stacks = 80, 
+			}
+		},
+	},
+	
+	victor_bountyhunter_passive_reduced_cooldown = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_passive",
+				is_cooldown = true,
+				duration_end_func = "add_buff_local",
+				buff_to_add = "victor_bountyhunter_passive_crit_buff",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		},
+	},
+	victor_bountyhunter_activate_passive_on_melee_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bountyhunter_activate_passive_on_melee_kill",
+			},
+		},
+	},
+	victor_bountyhunter_weapon_swap_buff = {
+		buffs = {
+			{
+				event = "on_hit",
+				melee_buff = "victor_bountyhunter_blessed_melee_buff",
+				ranged_buff = "victor_bountyhunter_blessed_ranged_buff",
+				ranged_buff_to_add = "victor_bountyhunter_blessed_ranged_damage_buff",
+				melee_buff_to_add = "victor_bountyhunter_blessed_melee_damage_buff",
+				buff_func = "victor_bountyhunter_blessed_combat",
+				update_func = "victor_bountyhunter_blessed_combat_update",
+				melee_buff_ids = {},
+				ranged_buff_ids = {},
+			},
+		}
+	},
+	victor_bountyhunter_blessed_melee_buff = {
+		buffs = {
+			{
+
+				icon = "victor_bountyhunter_increased_attack_speed", 
+				max_stacks = 6,
+			}
+		},
+	},
+	victor_bountyhunter_blessed_melee_damage_buff = {
+		buffs = {
+			{
+				stat_buff = "power_level_melee",
+				max_stacks = 1,
+			}
+		},
+	},
+	victor_bountyhunter_blessed_ranged_buff = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_heal_on_critical_hit",
+				max_stacks = 6,
+			}
+		},
+	},
+	victor_bountyhunter_blessed_ranged_damage_buff = {
+		buffs = {
+			{
+				stat_buff = "power_level_ranged",
+				max_stacks = 1,
+			}
+		},
+	},
+	victor_bountyhunter_passive_infinite_ammo = {
+		buffs = {
+			{
+				activation_buff = "victor_bountyhunter_passive_crit_buff",
+				buff_to_add = "victor_bountyhunter_passive_infinite_ammo_buff",
+				update_func = "activate_buff_on_other_buff",
+			}
+		},
+	},
+	victor_bountyhunter_passive_infinite_ammo_buff = {
+		buffs = {
+			{
+				perks = { buff_perks.infinite_ammo },
+				icon = "victor_bountyhunter_passive_infinite_ammo",
+				max_stacks = 1,
+			}
+		},
+	},
+
+	
+	victor_bountyhunter_party_movespeed_on_ranged_crit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_to_add = "victor_bountyhunter_party_movespeed_on_ranged_crit_buff",
+				buff_func = "add_team_buff_on_ranged_critical_hit",
+			}
+		},
+	},
+	victor_bountyhunter_party_movespeed_on_ranged_crit_buff = {
+		buffs = {
+			{
+				apply_buff_func = "apply_movement_buff",
+				remove_buff_func = "remove_movement_buff",
+				path_to_movement_setting_to_modify = { "move_speed" },
+
+				icon = "victor_bountyhunter_5_1_ranged_buff_icon", 
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		},
+	},
+	
+	victor_bountyhunter_party_crit_on_melee_crit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_to_add = "victor_bountyhunter_party_crit_on_melee_crit_damage_buff",
+				buff_func = "add_team_buff_on_melee_critical_hit",
+			}
+		},
+	},
+	victor_bountyhunter_party_crit_on_melee_crit_damage_buff = {
+		buffs = {
+			{
+				stat_buff = "critical_strike_effectiveness",
+				icon = "victor_bountyhunter_5_1_melee_buff_icon",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		},
+	},
+	
+	victor_bountyhunter_restore_ammo_on_elite_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bounty_hunter_ammo_fraction_gain_out_of_ammo"
+			}
+		},
+	},
+	victor_bountyhunter_restore_ammo_on_kill_buff = {
+		buffs = {
+			{
+				priority_buff = true,
+				
+				event = "on_hit",
+				buff_func = "victor_bounty_hunter_ammo_regen",
+				max_stacks = 1,
+				refresh_durations = true,
+				duration = 5,
+			}
+		},
+	},
+	
+	victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "add_buff_on_elite_or_special_kill",
+				buff_to_add = "victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_buff",
+				restore_sub_buffs = true,
+			}
+		},
+	},
+	victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_buff = {
+		buffs = {
+			{
+				stat_buff = "damage_taken",
+				icon = "bh_5_3",
+			}
+		},
+	},
+
+	
+	victor_bountyhunter_activated_ability_passive_cooldown_reduction = {
+		buffs = {
+			{
+				event = "on_critical_hit",
+				buff_func = "victor_bountyhunter_reduce_activated_ability_cooldown_on_passive_crit",
+			}
+		},
+	},
+	victor_bountyhunter_activated_ability_reset_cooldown_on_stacks = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bountyhunter_reduce_activated_ability_cooldown_ignore_paused_on_kill",
+			}
+		},
+	},
+	
+	victor_bountyhunter_activated_ability_blast_shotgun_double_buff = {
+		buffs = {
+			{
+				icon = "victor_bountyhunter_activated_ability_shotgun",
+				max_stacks = 1,
+				remove_buff_func = "sienna_adept_double_trail_talent_start_ability_cooldown_add",
+				perks = { buff_perks.free_ability },
+				buff_to_add = "victor_bountyhunter_activated_ability_blast_shotgun_double_buff_remove",
+			}
+		}
+	},
+	victor_bountyhunter_activated_ability_blast_shotgun_double_buff_remove = {
+		buffs = {
+			{
+				max_stacks = 1,
+				duration = 0,
+				remove_buff_func = "victor_bountyhunter_activated_ability_blast_shotgun_talent_start_ability_cooldown",
+			}
+		}
+	},
+
+	victor_bountyhunter_activated_ability_double_buff_blocker = {
+		buffs = {
+			{
+				max_stacks = 1,
+			}
+		}
+	},
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	victor_bountyhunter_activated_ability_ammo_on_kill = {
+		buffs = {
+			{
+				event = "on_kill",
+				buff_func = "victor_bounty_ammo_on_ability_kill",
+				buff_to_add = "victor_bounty_blast_streak_buff",
+				ammo_bonus_fraction = buff_tweak_data.victor_bountyhunter_restore_ammo_on_elite_kill.ammo_bonus_fraction
+			}
+		},
+	},
+	
+	victor_bounty_blast_streak_buff = {
+		buffs = {
+			{
+
+				icon = "bh_6_1",
+
+				buff_id = nil,
+				max_stacks = 20,
+			}
+		},
+	},
+
+
+	victor_bountyhunter_activated_ability_railgun = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "victor_bounty_hunter_reduce_activated_ability_cooldown_railgun",
+				buff_to_add = "victor_bountyhunter_activated_ability_railgun_delayed_add"
+			}
+		},
+	},
+	victor_bountyhunter_activated_ability_railgun_delayed_add = {
+		buffs = {
+			{
+				duration = 0.25,
+				remove_buff_func = "victor_bountyhunter_activated_ability_railgun_delayed",
+				multiplier = 0.6,
+				max_stacks = 1,
+			}
+		},
+	},
+
+	
+	
+	
+	
+	
+	
+
+	victor_witchhunter_ability_cooldown_on_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "reduce_activated_ability_cooldown",
+			}
+		}
+	},
+	victor_witchhunter_ability_cooldown_on_damage_taken = {
+		buffs = {
+			{
+				event = "on_damage_taken",
+				buff_func = "reduce_activated_ability_cooldown_on_damage_taken",
+			}
+		}
+	},
+	victor_witchhunter_passive = { 
+		buffs = {
+			{
+				max_stacks = 1,
+			},
+		}
+	},
+	victor_witchhunter_passive_debuff = { 
+		buffs = {
+			{
+				stat_buff = "damage_taken",
+				max_stacks = 1,
+			},
+		}
+	},
+	
+	victor_witchhunter_passive_block_cost_reduction = {
+		buffs = {
+			{
+				perks = { buff_perks.in_arc_block_cost_reduction },
+				
+			},
+		}
+	},
+	victor_witchhunter_headshot_multiplier_increase = {
+		buffs = {
+			{
+				stat_buff = "headshot_multiplier",
+			},
+		}
+	},
+	victor_witchhunter_headshot_crit_killing_blow = {
+		buffs = {
+			{
+				perks = { buff_perks.crit_headshot_killing_blow },
+			},
+		}
+	},
+	victor_witchhunter_activated_ability_crit_buff = {
+		buffs = {
+			{
+				priority_buff = true,
+				icon = "victor_witchhunter_activated_ability",
+				stat_buff = "critical_strike_chance",
+				refresh_durations = true,
+			},
+		}
+	},
+	victor_witchhunter_passive_crit_chance = {
+		buffs = {
+			{
+				stat_buff = "critical_strike_chance",
+			}
+		}
+	},
+
+	
+	
+	victor_witchhunter_regrowth = {
+		buffs = {
+			{
+				name = "regrowth",
+				event = "on_hit",
+				buff_func = "heal_finesse_damage_on_melee",
+				bonus = 2,
+				perks = { buff_perks.ninja_healing },
+			},
+		}
+	},
+	victor_witchhunter_reaper = {
+		buffs = {
+			{
+				name = "reaper",
+				event = "on_player_damage_dealt",
+				buff_func = "heal_damage_targets_on_melee",
+				bonus = 0.25,
+				multiplier = -0.05,
+				max_targets = 5,
+				perks = { buff_perks.linesman_healing },
+			},
+		}
+	},
+	victor_witchhunter_conqueror = {
+		buffs = {
+			{
+				name = "conqueror",
+				event = "on_healed_consumeable",
+				buff_func = "heal_other_players_percent_at_range",
+				multiplier = 0.2,
+				range = 10,
+			},
+		}
+	},
+
+	
+	victor_witchhunter_headshot_damage_increase = {
+		buffs = {
+			{
+				stat_buff = "headshot_multiplier",
+			},
+		}
+	},
+	
+	victor_witchhunter_guaranteed_crit_on_timed_block_add = {
+		buffs = {
+			{
+				event = "on_timed_block",
+				buff_func = "add_buff",
+				buff_to_add = "victor_witchhunter_guaranteed_crit_on_timed_block_buff"
+			},
+		}
+	},
+
+	victor_witchhunter_guaranteed_crit_on_timed_block_buff = {
+		buffs = {
+			{
+				stat_buff = "critical_strike_chance",
+				event = "on_hit",
+				remove_on_proc = true,
+				buff_func = "dummy_function",
+				icon = "victor_witchhunter_guaranteed_crit_on_timed_block",
+				max_stacks = 1,
+				refresh_durations = true,
+			},
+		}
+	},
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	victor_witchhunter_bleed_on_critical_hit = {
+		buffs = {
+			{
+				perks = { buff_perks.victor_witchhunter_bleed_on_critical_hit }
+			},
+		}
+	},
+
+	
+	victor_witchhunter_critical_hit_chance_on_ping_target_killed = {
+		buffs = {
+			{
+
+				event = "on_pingable_target_killed",
+				authority = "server",
+				buff_func = "add_buff_to_all_players",
+				buff_to_add = "victor_witchhunter_ping_target_crit_chance",
+			}
+		}
+	},
+
+	victor_witchhunter_ping_target_crit_chance = {
+		buffs = {
+			{
+				icon = "wh_4_3",
+				stat_buff = "critical_strike_chance",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		}
+	},
+
+	victor_witchhunter_attack_speed_on_enemy_pinged = {
+		buffs = {
+			{
+
+				event = "on_pinged",
+				buff_func = "victor_witchhunter_ping_enemy_attack_speed",
+				buff_to_add = "victor_witchhunter_attack_speed_on_enemy_pinged_buff",
+			}
+		}
+	},
+
+	victor_witchhunter_attack_speed_on_enemy_pinged_buff = {
+		buffs = {
+			{
+				icon = "victor_witchhunter_attack_speed_on_enemy_pinged",
+				stat_buff = "attack_speed",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		}
+	},
+
+	victor_witchhunter_improved_damage_taken_ping = {
+		buffs = {
+			{
+				stat_buff = "damage_taken",
+				max_stacks = 1,
+				refresh_durations = true,
+			}
+		}
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	victor_witchhunter_max_ammo = {
+		buffs = {
+			{
+				stat_buff = "total_ammo",
+			}
+		},
+	},
+	victor_witchhunter_stamina_regen_on_push = {
+		buffs = {
+			{
+				event = "on_push",
+				buff_func = "add_buff",
+				buff_to_add = "victor_witchhunter_stamina_regen_on_push_buff",
+			}
+		},
+	},
+	victor_witchhunter_stamina_regen_on_push_buff = {
+		buffs = {
+			{
+				stat_buff = "fatigue_regen",
+				max_stacks = 1,
+				refresh_durations = true,
+				icon = "victor_witchhunter_stamina_regen_on_push"
+			}
+		},
+	},
+	victor_witchhunter_dodge_range = {
+		buffs = {
+			{
+				apply_buff_func = "apply_movement_buff",
+				remove_buff_func = "remove_movement_buff",
+				path_to_movement_setting_to_modify = { "dodging", "distance_modifier" },
+			},
+		}
+	},
+	victor_witchhunter_dodge_speed = {
+		buffs = {
+			{
+				apply_buff_func = "apply_movement_buff",
+				remove_buff_func = "remove_movement_buff",
+				path_to_movement_setting_to_modify = { "dodging", "speed_modifier" },
+			},
+		}
+	},
+	
+	
+	victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit = {
+		buffs = {
+			{
+				event = "on_hit",
+				buff_func = "victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit",
+			}
+		},
+	},
+	victor_witchhunter_activated_ability_guaranteed_crit_self_buff = {
+		buffs = {
+			{
+				stat_buff = "critical_strike_chance_melee",
+				icon = "wh_6_2",
+				refresh_durations = true,
+				max_stacks = 1,
+			}
+		},
+	},
+}
+
+	
+	
+	
+	
+	
+	
+
+TalentTrees = TalentTrees or {}
+TalentTrees.witch_hunter = {
+	{
+
+		{ "victor_zealot_thp_linesman", "victor_zealot_thp_smiter", "victor_zealot_thp_tank"},	
+		{ "victor_zealot_attack_speed_on_health_percent", "victor_zealot_crit_count", "victor_zealot_power"},
+		{ "victor_zealot_smiter_unbalance", "victor_zealot_linesman_unbalance", "victor_zealot_power_level_unbalance"},
+		{ "victor_zealot_passive_move_speed", "victor_zealot_passive_healing_received", "victor_zealot_passive_damage_taken"},
+		{ "victor_zealot_move_speed_on_damage_taken", "victor_zealot_max_stamina_on_damage_taken", "victor_zealot_reduced_damage_taken"},
+		{ "victor_zealot_activated_ability_power_on_hit", "victor_zealot_activated_ability_ignore_death", "victor_zealot_activated_ability_cooldown_stack_on_hit"}, 
+
+	},
+	{
+
+		{ "victor_bountyhunter_thp_ninjafencer", "victor_bountyhunter_thp_smiter", "victor_bountyhunter_thp_linesman"},	
+		{ "victor_bountyhunter_debuff_defence_on_crit", "victor_bountyhunter_power_burst_on_no_ammo", "victor_bountyhunter_power_level_on_clip_size" },
+		{ "victor_bounty_hunter_smiter_unbalance", "victor_bounty_hunter_finesse_unbalance", "victor_bounty_hunter_power_level_unbalance"},
+
+		{ "victor_bountyhunter_reset_passive_on_kill", "victor_bountyhunter_passive_reduced_cooldown", "victor_bountyhunter_passive_infinite_ammo"}, 
+
+		{ "victor_bountyhunter_party_movespeed_on_ranged_crit", "victor_bountyhunter_restore_ammo_on_elite_kill_2", "victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill"}, 
+
+		{ "victor_bountyhunter_activated_ability_ammo_on_kill", "victor_bountyhunter_activated_ability_railgun", "victor_bountyhunter_activated_ability_blast_shotgun"}, 
+	},
+	{
+
+		{ "victor_witchhunter_thp_ninjafencer", "victor_witchhunter_thp_linesman", "victor_witchhunter_thp_smiter"},	
+		{ "victor_witchhunter_guaranteed_crit_on_timed_block", "victor_witchhunter_headshot_damage_increase", "victor_witchhunter_bleed_on_critical_hit" },
+		{ "victor_witchhunter_linesman_unbalance", "victor_witchhunter_finesse_unbalance", "victor_witchhunter_power_level_unbalance"},
+		{ "victor_witchhunter_improved_damage_taken_ping", "victor_witchhunter_attack_speed_on_enemy_pinged", "victor_witchhunter_critical_hit_chance_on_ping_target_killed"},
+		{ "victor_witchhunter_dodge_range", "victor_witchhunter_stamina_regen_on_push", "victor_witchhunter_max_ammo"},
+		{ "victor_captain_activated_ability_stagger_ping_debuff", "victor_witchhunter_activated_ability_guaranteed_crit_self_buff", "victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit"},
+	},
+}
+
+
+
+
+
+
+
+
+Talents.witch_hunter = {
+
+	
+	
+	
+	
+	
+	
+
+	
+	
+	{
+		name = "victor_zealot_reaper",
+		description = "reaper_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("reaper", "adventure").buffs[1].max_targets },
+		},
+		icon = "victor_zealot_regrowth",
+		buffs = {
+			"victor_zealot_reaper"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_bloodlust_2",
+		description = "bloodlust_desc_3",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("bloodlust", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_bloodlust",
+		buffs = {
+			"victor_zealot_bloodlust"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_heal_share",
+		description = "conqueror_desc_3",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("conqueror", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_conqueror",
+		buffs = {
+			"victor_zealot_conqueror"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_zealot_thp_linesman",
+		display_name =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description_values,
+		icon = "victor_zealot_regrowth",
+		buffs = {"thp_linesman"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_thp_smiter",
+		display_name =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description_values,
+		icon = "victor_zealot_bloodlust",
+		buffs = {"thp_smiter"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_thp_tank",
+		display_name =			BuffUtils.get_buff_template("thp_tank", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_tank", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_tank", "adventure").buffs[1].description_values,
+		icon = "victor_zealot_conqueror",
+		buffs = {"thp_tank"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+
+	
+	{
+		name = "victor_zealot_crit_count",
+		description = "victor_zealot_crit_count_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_crit_count.buff_on_stacks },
+		},
+		icon = "victor_zealot_crit_count",
+		buffs = {
+			"victor_zealot_crit_count"
+		},
+		perks = {"no_random_crits"},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_zealot_power",
+		description = "victor_zealot_power_desc", 
+
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_power.multiplier, value_type = "percent" }, 
+
+
+		},
+		icon = "victor_zealot_power",
+		buffs = {
+			"victor_zealot_power", 
+
+
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_attack_speed_on_health_percent",
+		description = "victor_zealot_attack_speed_on_health_percent_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_attack_speed_on_health_percent_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_zealot_attack_speed_on_health_percent.threshold_1, value_type = "percent" },
+			{ value = buff_tweak_data.victor_zealot_attack_speed_on_health_percent.threshold_2, value_type = "percent" },
+		},
+		icon = "victor_zealot_attack_speed_on_health_percent",
+		buffs = {
+			"victor_zealot_attack_speed_on_health_percent"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_zealot_passive_move_speed",
+		description = "victor_zealot_passive_move_speed_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_passive_move_speed_buff.multiplier, value_type = "baked_percent" },
+		},
+		icon = "victor_zealot_passive_move_speed",
+		buffs = {
+			"victor_zealot_passive_move_speed"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_passive_healing_received",
+		description = "victor_zealot_passive_healing_received_desc", 
+
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_passive_healing_received_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_passive_healing_received",
+		buffs = {
+			"victor_zealot_passive_healing_received"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_passive_damage_taken",
+		description = "victor_zealot_passive_damage_taken_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_passive_damage_taken_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_passive_damage_taken",
+		buffs = {
+			"victor_zealot_passive_damage_taken"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_zealot_move_speed_on_damage_taken",
+		description = "victor_zealot_move_speed_on_damage_taken_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_move_speed_on_damage_taken_buff.multiplier, value_type = "baked_percent" },
+			{ value = buff_tweak_data.victor_zealot_move_speed_on_damage_taken_buff.duration },
+		},
+		icon = "victor_zealot_move_speed_on_damage_taken",
+		buffs = {
+			"victor_zealot_move_speed_on_damage_taken"
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_zealot_max_stamina_on_damage_taken",
+		description = "victor_zealot_max_stamina_on_damage_taken_desc",
+		icon = "victor_zealot_max_stamina_on_damage_taken",
+		buffs = {
+			"victor_zealot_max_stamina_on_damage_taken"
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_zealot_reduced_damage_taken",
+		description = "victor_zealot_reduced_damage_taken_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_reduced_damage_taken_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_reduced_damage_taken",
+		buffs = {
+			"victor_zealot_reduced_damage_taken_buff"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+	{
+		name = "victor_zealot_activated_ability_power_on_hit",
+		description = "victor_zealot_activated_ability_power_on_hit_desc", 
+
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_activated_ability_power_on_hit_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_zealot_activated_ability_power_on_hit_buff.duration },
+
+			{ value = buff_tweak_data.victor_zealot_activated_ability_power_on_hit_buff.max_stacks, }, 
+
+		},
+		icon = "victor_zealot_activated_ability_power_on_hit",
+		buffs = {
+
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	{
+		name = "victor_zealot_activated_ability_ignore_death",
+		description = "victor_zealot_activated_ability_ignore_death_desc",
+		icon = "victor_zealot_activated_ability_ignore_death",
+		buffs = {
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_activated_ability_cooldown_stack_on_hit",
+		description = "victor_zealot_activated_ability_cooldown_stack_on_hit_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_zealot_activated_ability_cooldown_stack_on_hit_buff.max_stacks },
+			{ value = buff_tweak_data.victor_zealot_activated_ability_cooldown_stack_on_hit_buff.cooldown_amount, value_type = "percent" },
+		},
+		icon = "victor_zealot_activated_ability_cooldown_stack_on_hit",
+		buffs = {
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_zealot_smiter_unbalance",
+		description = "smiter_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("smiter_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("smiter_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_smiter_unbalance", 
+		buffs = {
+			"smiter_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_zealot_linesman_unbalance",
+		description = "linesman_unbalance_desc",
+		description_values = {
+
+			{ value = BuffUtils.get_buff_template("linesman_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("linesman_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_linesman_unbalance", 
+		buffs = {
+			"linesman_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	{
+		name = "victor_zealot_power_level_unbalance",
+		description = "power_level_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("power_level_unbalance", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_zealot_power_level_unbalance", 
+		buffs = {
+			"power_level_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	{
+		name = "victor_bountyhunter_regrowth_2",
+		description = "regrowth_desc_4",
+		description_values = {
+			
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus/4) },
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus) },
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus*2) },
+		},
+		icon = "victor_bountyhunter_regrowth",
+		buffs = {
+			"victor_bountyhunter_regrowth"
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	{
+		
+		name = "victor_bountyhunter_bloodlust_2",
+		description = "reaper_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("reaper", "adventure").buffs[1].max_targets },
+		},
+		icon = "victor_bountyhunter_bloodlust",
+		buffs = {
+			"victor_bountyhunter_reaper",
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bountyhunter_heal_share",
+		description = "conqueror_desc_3",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("conqueror", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_conqueror",
+		buffs = {
+			"victor_bountyhunter_conqueror"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_bountyhunter_thp_ninjafencer",
+		display_name =			BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_regrowth",
+		buffs = {"thp_ninjafencer"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bountyhunter_thp_smiter",
+		display_name =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_bloodlust",
+		buffs = {"thp_smiter"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bountyhunter_thp_linesman",
+		display_name =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_conqueror",
+		buffs = {"thp_linesman"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+
+	
+	{
+		name = "victor_bountyhunter_power_burst_on_no_ammo",
+		description = "victor_bountyhunter_power_burst_on_no_ammo_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_attack_speed_on_no_ammo_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_power_on_no_ammo_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_attack_speed_on_no_ammo_buff.duration },
+		},
+		icon = "victor_bountyhunter_melee_damage_on_no_ammo",
+		buffs = {
+			"victor_bountyhunter_increased_melee_damage_on_no_ammo_add",
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	{
+		name = "victor_bountyhunter_debuff_defence_on_crit",
+		description = "victor_bountyhunter_debuff_defence_on_crit_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("defence_debuff_enemies", "adventure").buffs[1].multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("defence_debuff_enemies", "adventure").buffs[1].duration },
+		},
+		icon = "victor_bountyhunter_debuff_defence_on_crit",
+		buffs = {
+			"victor_bountyhunter_debuff_defence_on_crit",
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bountyhunter_power_level_on_clip_size",
+
+		description = "victor_bountyhunter_power_level_on_clip_size_desc_2", 
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_power_level_on_clip_size_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_power_level_on_clip_size",
+		buffs = {
+			"victor_bountyhunter_power_level_on_clip_size",
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_bountyhunter_weapon_swap_buff",
+		description = "victor_bountyhunter_weapon_swap_buff_desc",
+		
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_blessed_melee_damage_buff.presentation_stacks },
+			{ value = buff_tweak_data.victor_bountyhunter_blessed_melee_damage_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_blessed_ranged_damage_buff.presentation_stacks },
+			{ value = buff_tweak_data.victor_bountyhunter_blessed_ranged_damage_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_heal_on_critical_hit",
+		buffs = {
+			"victor_bountyhunter_weapon_swap_buff",
+			"victor_bountyhunter_activate_passive_on_melee_kill",
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	
+	{
+		name = "victor_bountyhunter_reset_passive_on_kill",
+		description = "victor_bountyhunter_reset_passive_on_kill_desc",
+		description_values = {
+		},
+		icon = "victor_bountyhunter_heal_on_critical_hit",
+		buffs = {
+			"victor_bountyhunter_activate_passive_on_melee_kill",
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	
+	{
+		name = "victor_bountyhunter_passive_reduced_cooldown",
+
+		description = "victor_bountyhunter_passive_reduced_cooldown_desc_2", 
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_passive_reduced_cooldown.duration },
+		},
+		icon = "victor_bountyhunter_passive_reduced_cooldown",
+		buffs = {
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_bountyhunter_passive_infinite_ammo",
+		description = "victor_bountyhunter_passive_infinite_ammo_desc",
+		icon = "victor_bountyhunter_passive_infinite_ammo",
+		buffs = {
+			"victor_bountyhunter_passive_infinite_ammo"
+		},
+		num_ranks = 1,
+	},
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	{
+		name = "victor_bountyhunter_party_movespeed_on_ranged_crit",
+		description = "victor_bountyhunter_party_movespeed_on_ranged_crit_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_party_movespeed_on_ranged_crit_buff.duration },
+			{ value = buff_tweak_data.victor_bountyhunter_party_movespeed_on_ranged_crit_buff.multiplier, value_type = "baked_percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_party_crit_on_melee_crit_damage_buff.multiplier, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_movespeed_on_ranged_crit",
+		buffs = {
+			"victor_bountyhunter_party_movespeed_on_ranged_crit",
+			"victor_bountyhunter_party_crit_on_melee_crit",
+		},
+		num_ranks = 1,
+	},
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	{
+		name = "victor_bountyhunter_restore_ammo_on_elite_kill_2",
+		description = "victor_bountyhunter_restore_ammo_on_elite_kill_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_restore_ammo_on_elite_kill.ammo_bonus_fraction, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_restore_ammo_on_elite_kill",
+		buffs = {
+			"victor_bountyhunter_restore_ammo_on_elite_kill",
+		},
+		num_ranks = 1,
+		buffer = "client",
+	},
+	
+	{
+		name = "victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill",
+		description = "victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill_buff.max_stacks },
+		},
+		icon = "bh_5_3",
+		buffs = {
+			"victor_bountyhunter_stacking_damage_reduction_on_elite_or_special_kill"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+	
+	{
+		name = "victor_bountyhunter_activated_ability_railgun",
+		description = "victor_bountyhunter_activated_ability_railgun_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_railgun.multiplier, value_type = "percent" },
+		},
+		icon = "victor_bountyhunter_activated_ability_railgun",
+		buffs = {
+			"victor_bountyhunter_activated_ability_railgun",
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_bountyhunter_activated_ability_blast_shotgun",
+
+		description = "victor_bountyhunter_activated_ability_blast_shotgun_desc_2", 
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_blast_shotgun_double_buff.pellets }, 
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_blast_shotgun_double_buff.duration }, 
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_blast_shotgun_double_buff_remove.bonus, value_type = "percent" }, 
+
+
+		},
+		icon = "victor_bountyhunter_activated_ability_shotgun",
+		buffs = {
+
+		},
+		num_ranks = 1,
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	{
+		name = "victor_bountyhunter_activated_ability_ammo_on_kill",
+		description = "victor_bountyhunter_activated_ability_ammo_on_kill_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_ammo_on_kill.ammo_multipler, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_ammo_on_kill.cooldown_reduction, value_type = "percent" },
+			{ value = buff_tweak_data.victor_bountyhunter_activated_ability_ammo_on_kill.bonus },
+		},
+		icon = "bh_6_1",
+		buffs = {
+			"victor_bountyhunter_activated_ability_ammo_on_kill"
+		},
+		num_ranks = 1,
+		buffer = "client",
+	},
+	
+	{
+		name = "victor_bounty_hunter_smiter_unbalance",
+		description = "smiter_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("smiter_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("smiter_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_bounty_hunter_smiter_unbalance", 
+		buffs = {
+			"smiter_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bounty_hunter_finesse_unbalance",
+		description = "finesse_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("finesse_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("finesse_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_bounty_hunter_ninja_unbalance", 
+		buffs = {
+			"finesse_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_bounty_hunter_power_level_unbalance",
+		description = "power_level_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("power_level_unbalance", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_bounty_hunter_power_level_unbalance", 
+		buffs = {
+			"power_level_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	
+	
+	
+	
+	
+
+	
+	
+	{
+		name = "victor_witchhunter_regrowth_2",
+		description = "regrowth_desc_4",
+		description_values = {
+			
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus/4) },
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus) },
+			{ value = tostring(BuffUtils.get_buff_template("regrowth", "adventure").buffs[1].bonus*2) },
+		},
+		icon = "victor_witchhunter_regrowth",
+		buffs = {
+			"victor_witchhunter_regrowth"
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	{
+		name = "victor_witchhunter_reaper",
+		description = "reaper_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("reaper", "adventure").buffs[1].max_targets },
+		},
+		icon = "victor_witchhunter_bloodlust",
+		buffs = {
+			"victor_witchhunter_reaper"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_heal_share",
+		description = "conqueror_desc_3",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("conqueror", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_conqueror",
+		buffs = {
+			"victor_witchhunter_conqueror"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+
+	
+	{
+		name = "victor_witchhunter_thp_ninjafencer",
+		display_name =			BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_ninjafencer", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_regrowth", 
+
+		buffs = {"thp_ninjafencer"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_thp_linesman",
+		display_name =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_linesman", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_conqueror", 
+
+		buffs = {"thp_linesman"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_thp_smiter",
+		display_name =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].display_name,
+		description =			BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description,
+		description_values =	BuffUtils.get_buff_template("thp_smiter", "adventure").buffs[1].description_values,
+		icon = "victor_bountyhunter_bloodlust", 
+
+		buffs = {"thp_smiter"},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	
+
+	
+	{
+		name = "victor_witchhunter_headshot_damage_increase",
+		description = "victor_witchhunter_headshot_damage_increase_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_headshot_damage_increase.multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_headshot_damage_increase",
+		buffs = {
+			"victor_witchhunter_headshot_damage_increase"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_bleed_on_critical_hit",
+		description = "victor_witchhunter_bleed_on_critical_hit_desc",
+		description_values = {
+			
+		},
+		icon = "victor_witchhunter_bleed_on_critical_hit",
+		buffs = {
+			"victor_witchhunter_bleed_on_critical_hit"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_guaranteed_crit_on_timed_block",
+		description = "victor_witchhunter_guaranteed_crit_on_timed_block_desc", 
+
+		description_values = {
+
+
+			{ value = buff_tweak_data.victor_witchhunter_guaranteed_crit_on_timed_block_buff.duration }, 
+		},
+		icon = "victor_witchhunter_guaranteed_crit_on_timed_block",
+		buffs = {
+			"victor_witchhunter_guaranteed_crit_on_timed_block_add", 
+
+		},
+		num_ranks = 1,
+	},
+
+	
+	{
+		name = "victor_witchhunter_critical_hit_chance_on_ping_target_killed",
+		description = "victor_witchhunter_critical_hit_chance_on_ping_target_killed_desc_2",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_ping_target_crit_chance.bonus, value_type = "percent" },
+			{ value = buff_tweak_data.victor_witchhunter_ping_target_crit_chance.duration },
+		},
+		icon = "wh_4_3",
+		buffs = {
+			"victor_witchhunter_critical_hit_chance_on_ping_target_killed"
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	{
+		name = "victor_witchhunter_attack_speed_on_enemy_pinged",
+		description = "victor_witchhunter_attack_speed_on_enemy_pinged_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_attack_speed_on_enemy_pinged_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_witchhunter_attack_speed_on_enemy_pinged_buff.duration },
+		},
+		icon = "victor_witchhunter_attack_speed_on_enemy_pinged",
+		buffs = {
+			"victor_witchhunter_attack_speed_on_enemy_pinged"
+		},
+		num_ranks = 1,
+		buffer = "client",
+	},
+	{
+		name = "victor_witchhunter_improved_damage_taken_ping",
+		description = "victor_witchhunter_improved_damage_taken_ping_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_improved_damage_taken_ping.multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_improved_damage_taken_ping",
+		buffs = {
+		},
+		num_ranks = 1,
+		buffer = "both",
+	},
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	{
+		name = "victor_witchhunter_max_ammo",
+		description = "victor_witchhunter_max_ammo_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_max_ammo.multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_max_ammo",
+		buffs = {
+			"victor_witchhunter_max_ammo"
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_witchhunter_stamina_regen_on_push",
+		description = "victor_witchhunter_stamina_regen_on_push_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_stamina_regen_on_push_buff.multiplier, value_type = "percent" },
+			{ value = buff_tweak_data.victor_witchhunter_stamina_regen_on_push_buff.duration },
+		},
+		icon = "victor_witchhunter_stamina_regen_on_push",
+		buffs = {
+			"victor_witchhunter_stamina_regen_on_push"
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_witchhunter_dodge_range",
+		description = "victor_witchhunter_dodge_range_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_dodge_range.multiplier, value_type = "baked_percent" },
+		},
+		icon = "victor_witchhunter_dodge_range",
+		buffs = {
+			"victor_witchhunter_dodge_range",
+			"victor_witchhunter_dodge_speed"
+		},
+		num_ranks = 1,
+	},
+	
+	
+	{
+		name = "victor_captain_activated_ability_stagger_ping_debuff",
+		description = "victor_captain_activated_ability_stagger_ping_debuff_desc",
+		description_values = {
+			
+		},
+		icon = "wh_6_1",
+		buffs = {
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_witchhunter_activated_ability_guaranteed_crit_self_buff",
+		description = "victor_witchhunter_activated_ability_guaranteed_crit_self_buff_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_activated_ability_guaranteed_crit_self_buff.bonus, value_type = "baked_percent" },
+			{ value = buff_tweak_data.victor_witchhunter_activated_ability_guaranteed_crit_self_buff.duration },
+		},
+		icon = "wh_6_2",
+		buffs = {
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit",
+		description = "victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit_desc",
+		description_values = {
+			{ value = buff_tweak_data.victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit.required_targets },
+			{ value = buff_tweak_data.victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit.cooldown_reduction, value_type = "percent" },
+		},
+		icon = "wh_5_3",
+		buffs = {
+			"victor_witchhunter_activated_ability_refund_cooldown_on_enemies_hit"
+		},
+		num_ranks = 1,
+	},
+	{
+		name = "victor_witchhunter_linesman_unbalance",
+		description = "linesman_unbalance_desc",
+		description_values = {
+
+			{ value = BuffUtils.get_buff_template("linesman_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("linesman_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_linesman_unbalance", 
+		buffs = {
+			"linesman_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_finesse_unbalance",
+		description = "finesse_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("finesse_unbalance", "adventure").buffs[1].display_multiplier, value_type = "percent" },
+			{ value = BuffUtils.get_buff_template("finesse_unbalance", "adventure").buffs[1].max_display_multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_ninja_unbalance", 
+		buffs = {
+			"finesse_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_witchhunter_power_level_unbalance",
+		description = "power_level_unbalance_desc",
+		description_values = {
+			{ value = BuffUtils.get_buff_template("power_level_unbalance", "adventure").buffs[1].multiplier, value_type = "percent" },
+		},
+		icon = "victor_witchhunter_power_level_unbalance", 
+		buffs = {
+			"power_level_unbalance"
+		},
+		num_ranks = 1,
+		buffer = "server",
+	},
+	{
+		name = "victor_placeholder",
+		description = "victor_placeholder"
+	},
+}
+
+BuffUtils.copy_talent_buff_names(TalentBuffTemplates.witch_hunter)
+BuffUtils.apply_buff_tweak_data( TalentBuffTemplates.witch_hunter, buff_tweak_data )
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

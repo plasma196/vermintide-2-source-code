@@ -1,0 +1,31 @@
+local ACTIONS = BreedActions.skaven_poison_wind_globadier
+
+BreedBehaviors.skaven_poison_wind_globadier =
+{
+	"BTSelector", name = "skaven_poison_wind_globadier",
+		{ "BTGlobadierSuicideStaggerAction", name = "suicide_stagger", condition = "suiciding_whilst_staggering" },
+		{ "BTStaggerAction", name = "stagger", condition = "stagger",  action_data = ACTIONS.stagger},
+		{ "BTSpawningAction", name = "spawn", condition = "spawn" },
+		{ "BTInVortexAction", name = "in_vortex", condition = "in_vortex" },
+		{ "BTSelector", name = "smartobject", condition = "at_smartobject",
+			{ "BTTeleportAction", name = "teleport", condition = "at_teleport_smartobject" },
+			{ "BTClimbAction", name = "climb", condition = "at_climb_smartobject" },
+			{ "BTJumpAcrossAction", name = "jump_across", condition = "at_jump_smartobject" },
+			{ "BTSmashDoorAction", name = "smash_door", condition = "at_door_smartobject", action_data = ACTIONS.smash_door },
+		},
+		{ "BTSelector", name = "in_combat", condition = "can_see_player",
+			{ "BTSuicideRunAction", name = "suicide_run", condition = "suicide_run", action_data = ACTIONS.suicide_run },
+			{ "BTSequence", name = "attack_pattern",
+				{ "BTSelector", name = "movement_method",
+					{ "BTMoveToPlayersAction", 	name = "move_to_players", 	condition = "globadier_skulked_for_too_long", action_data = ACTIONS.move_to_players },
+					{ "BTSequence", 			name = "skulk_movement", 	condition = "always_true",
+						{ "BTSkulkApproachAction", 			name = "skulk_approach", 			action_data = ACTIONS.skulk_approach },
+						{ "BTAdvanceTowardsPlayersAction", 	name = "advance_towards_players", 	action_data = ACTIONS.advance_towards_players },
+					},
+				},
+				{ "BTThrowPoisonGlobeAction",	name = "throw_poison_globe",	action_data = ACTIONS.throw_poison_globe },
+				{ "BTObservePoisonWind",		name = "observe_poison_wind" },
+			},
+		},
+		{ "BTIdleAction", name = "idle" },
+}

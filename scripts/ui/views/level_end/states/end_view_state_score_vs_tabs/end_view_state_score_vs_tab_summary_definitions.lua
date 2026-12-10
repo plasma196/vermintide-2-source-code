@@ -1,0 +1,48 @@
+local scenegraph_definition = {
+    screen =				{ scale = "fit",				size = { 1920, 1080 },				position = { 0, 0, UILayer.end_screen }, },
+	panel = 				{ parent = "screen" ,                            size = { 1800, 920 },	            position = { 0, 0, 10  },      vertical_alignment = "center",  horizontal_alignment = "center"},
+}
+local widget_definitions = {
+    
+    
+}
+local animation_definitions = {
+    on_enter = {
+		{
+			name = "fade_in",
+			start_progress = 0.0,
+			end_progress = 0.3,
+			init = function(ui_scenegraph, scenegraph_definition, widgets, params)
+				params.render_settings.alpha_multiplier = 0
+			end,
+			update = function(ui_scenegraph, scenegraph_definition, widgets, progress, params)
+				local anim_progress = math.easeOutCubic(progress)
+				params.render_settings.alpha_multiplier = anim_progress
+			end,
+			on_complete = function(ui_scenegraph, scenegraph_definition, widgets, params)
+			end,
+		},
+	},
+	on_exit = {
+		{
+			name = "fade_out",
+			start_progress = 0.0,
+			end_progress = 0.3,
+			init = function(ui_scenegraph, scenegraph_definition, widgets, params)
+				params.render_settings.alpha_multiplier = 1
+			end,
+			update = function(ui_scenegraph, scenegraph_definition, widgets, progress, params)
+				local anim_progress = math.easeOutCubic(progress)
+				params.render_settings.alpha_multiplier = (1 - anim_progress)
+			end,
+			on_complete = function(ui_scenegraph, scenegraph_definition, widgets, params)
+			end,
+		},
+	},
+}
+
+return {
+    scenegraph_definition = scenegraph_definition,
+    widget_definitions = widget_definitions,
+    animation_definitions = animation_definitions,
+}

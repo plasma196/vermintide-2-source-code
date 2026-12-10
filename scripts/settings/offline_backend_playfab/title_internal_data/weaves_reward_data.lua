@@ -1,0 +1,135 @@
+OfflineBackendTitleInternalData.weaves_reward_data = {
+	weave_game = {
+		
+	 	
+		
+		
+		
+		
+		
+		
+		
+		
+		first_win = {
+			[1] =  { essence = 150 },
+			[2] =  { essence = 200 },
+			[3] =  { essence = 250 },
+			[4] =  { essence = 300 },
+			[5] =  { essence = 350 },
+			[6] =  { essence = 400 },
+			[7] =  { essence = 450 },
+			[8] =  { essence = 500 },
+			[9] =  { essence = 550 },
+			[10] = { essence = 600 },
+			[11] = { essence = 650 },
+			[12] = { essence = 700 },
+			[13] = { essence = 750 },
+			[14] = { essence = 800 },
+			[15] = { essence = 850 },
+			[16] = { essence = 900 },
+			[17] = { essence = 950 },
+			[18] = { essence = 1000 },
+			[19] = { essence = 1050 },
+			[20] = { essence = 1100 },
+			[21] = { essence = 1150 },
+			[22] = { essence = 1200 },
+			[23] = { essence = 1250 },
+			[24] = { essence = 1300 },
+			[25] = { essence = 1350 },
+			[26] = { essence = 1400 },
+			[27] = { essence = 1450 },
+			[28] = { essence = 1500 },
+			[29] = { essence = 1550 },
+		},
+		
+		consecutive_wins = {
+			[1] =  { essence = 150 },
+			[2] =  { essence = 200 },
+			[3] =  { essence = 250 },
+			[4] =  { essence = 300 },
+			[5] =  { essence = 350 },
+			[6] =  { essence = 400 },
+			[7] =  { essence = 450 },
+			[8] =  { essence = 500 },
+			[9] =  { essence = 550 },
+			[10] = { essence = 600 },
+			[11] = { essence = 650 },
+			[12] = { essence = 700 },
+			[13] = { essence = 750 },
+			[14] = { essence = 800 },
+			[15] = { essence = 850 },
+			[16] = { essence = 900 },
+			[17] = { essence = 950 },
+			[18] = { essence = 1000 },
+			[19] = { essence = 1050 },
+			[20] = { essence = 1100 },
+			[21] = { essence = 1150 },
+			[22] = { essence = 1200 },
+			[23] = { essence = 1250 },
+			[24] = { essence = 1300 },
+			[25] = { essence = 1350 },
+			[26] = { essence = 1400 },
+			[27] = { essence = 1450 },
+			[28] = { essence = 1500 },
+			[29] = { essence = 1550 },
+		},
+	},
+	weave_quickplay = {
+		normal = { essence = 1250 }, 		
+		hard = { essence = 2500 }, 			
+		harder = { essence = 3750 }, 		
+		hardest = { essence = 5000 }, 		
+		cataclysm = { essence = 6250 }, 	
+		cataclysm_2 = { essence = 6250 }, 	
+		cataclysm_3 = { essence = 6250 }, 	
+	},
+	base_game = {
+		
+		
+		require_scorpion_dlc = true,
+
+		
+		win_bonus = 1.1,
+		minutes_in_game_bonus_cap = 20,
+		max_completed_weave_bonus = { 
+			[1] =  31,
+			[2] =  33,
+			[3] =  35,
+			[4] =  36,
+			[5] =  37,
+			[6] =  38,
+			[7] =  39,
+			[8] =  40,
+			[9] =  41,
+			[10] = 46,
+			[11] = 50,
+			[12] = 50,
+			[13] = 55,
+			[14] = 59,
+			[15] = 63,
+			[16] = 67,
+			[17] = 71,
+			[18] = 75,
+			[19] = 80,
+			[20] = 77,
+			[21] = 81,
+			[22] = 85,
+			[23] = 89,
+			[24] = 93,
+			[25] = 97,
+			[26] = 100,
+			[27] = 104,
+			[28] = 108,
+			[29] = 112,
+		},
+		max_essence_reward_by_difficulty = {
+			normal = 1012,
+			hard = 1694,
+			harder = 2552,
+			hardest = 2552,
+			cataclysm = 2552,
+			cataclysm_2 = 2552,
+			cataclysm_3 = 2552,
+		}
+	}
+}

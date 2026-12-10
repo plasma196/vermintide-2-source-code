@@ -1,0 +1,178 @@
+return {
+	normal = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	hard = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	harder = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	hardest = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	cataclysm = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	cataclysm_2 = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	cataclysm_3 = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+	versus_base = {
+		beastmen_horde = {
+			slot_type = "normal",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3.5,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_roamer = {
+			slot_type = "medium",
+			prioritize_queued_units_on_death = false,
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+		beastmen_elite = {
+			slot_type = "large",
+			min_wait_queue_distance = 3,
+			restricted_queue_distance = true,
+			avoid_slots_behind_overwhelmed_target = false,
+		},
+	},
+}
