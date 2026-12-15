@@ -550,6 +550,16 @@ TalentBuffTemplates.wood_elf = {
 				event = "on_hit",
 				buff_func = "shade_short_stealth_on_hit",
 				proc_weight = 5,
+				
+				
+				duration_modifier_func = function(owner_unit, sub_buff_template, duration, buff_extension, params)
+					local talent_extension = ScriptUnit.extension(owner_unit, "talent_system")
+					if talent_extension:has_talent( "kerillian_shade_blur_stealth_duration", "wood_elf", true ) then
+						duration = 2.25
+					end
+					return duration, sub_buff_template.ticks
+				end,
+				
 			},
 		}
 	},

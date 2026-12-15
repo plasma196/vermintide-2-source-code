@@ -200,6 +200,7 @@ settings.start_game_window_layout_console = {
 			can_add_function = function(overview)
 				return overview:is_in_mechanism("deus") and overview:can_use_streaming()
 			end,
+			disable_function_name = "_streaming_disable_function",
 			should_draw_god_info = function(ingame_ui_context)
 				return ingame_ui_context.is_server
 			end,

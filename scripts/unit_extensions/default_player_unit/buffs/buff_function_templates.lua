@@ -1642,7 +1642,7 @@ BuffFunctionTemplates.functions =
 			if cooldown_talent then
 				local cooldown_reduction = 0.05
 				local career_extension = ScriptUnit.extension( unit, "career_system" )
-				career_extension:reduce_activated_ability_cooldown_percent(cooldown_reduction)
+				career_extension:reduce_activated_ability_cooldown_percent(cooldown_reduction, nil, nil, true)
 			end
 
 			
@@ -4636,7 +4636,7 @@ BuffFunctionTemplates.functions =
 				else
 					career_extension:set_abilities_always_usable(false, "victor_bountyhunter_activated_ability_blast_shotgun_double_buff")
 					career_extension:start_activated_ability_cooldown()
-					career_extension:reduce_activated_ability_cooldown_percent(buff.template.bonus)
+					career_extension:reduce_activated_ability_cooldown_percent(buff.template.bonus, nil, nil, true)
 				end
 			end
 		end
@@ -4674,16 +4674,7 @@ BuffFunctionTemplates.functions =
 	end,
 
 	on_apply_shade_dash_stealth = function(unit, buff, params, world)
-		if is_local(unit) then
-
-			
-			local talent_extension = ScriptUnit.extension( unit, "talent_system" )
-			
-			if talent_extension:has_talent( "kerillian_shade_blur_stealth_duration", "wood_elf", true ) then
-				buff.duration = 2.25
-			end
-			
-		
+		if is_local(unit) then		
 			local status_extension = ScriptUnit.extension(unit, "status_system")
 			status_extension:set_invisible(true, nil, buff)
 			status_extension:set_noclip(true, buff)

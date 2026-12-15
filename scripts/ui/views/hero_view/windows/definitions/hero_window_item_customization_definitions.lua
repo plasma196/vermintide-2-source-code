@@ -246,7 +246,7 @@ local function create_illusion_button()
 				horizontal_alignment = "center",
 				vertical_alignment = "center",
 				color = { 255, 255, 0, 255 },
-				offset = {-1,0,10},
+				offset = {0,0,10},
 			},
 			
 		},

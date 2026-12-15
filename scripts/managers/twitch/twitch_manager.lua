@@ -123,6 +123,16 @@ function TwitchManager:connect(twitch_user_name, optional_connection_failure_cal
 		options[Managers.curl._curl.OPT_SSL_OPTIONS] = Managers.curl._curl.SSLOPT_NO_REVOKE
 	end
 
+	local access_token = Managers.backend:get_twitch_app_access_token()
+	if not access_token then
+		local message = Localize("start_game_window_twitch_error_generic") 
+		Application.error("[TwitchManager] Twitch mode is currently not available in offline mode.")
+		if optional_connection_failure_callback then
+			optional_connection_failure_callback(message)
+		end
+		return
+	end
+
 	local headers
 	if IS_CONSOLE then
 		headers = {
@@ -131,13 +141,13 @@ function TwitchManager:connect(twitch_user_name, optional_connection_failure_cal
 			"Client-ID",
 			self._twitch_settings.client_id,
 			"Authorization",
-			"Bearer " .. Managers.backend:get_twitch_app_access_token(),
+			"Bearer " .. access_token,
 		}
 	else
 		headers = {
 			"Content-Type: application/json",
 			"Client-ID: " .. self._twitch_settings.client_id,
-			"Authorization: Bearer " .. Managers.backend:get_twitch_app_access_token(),
+			"Authorization: Bearer " .. access_token,
 		}
 	end
 

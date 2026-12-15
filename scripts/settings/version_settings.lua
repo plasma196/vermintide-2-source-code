@@ -3,7 +3,7 @@
 
 
 
-local version = "6.14.1"
+local version = "6.14.2"
 
 
 

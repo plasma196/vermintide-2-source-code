@@ -382,6 +382,29 @@ local function create_illusion_button()
 						return content.equipped
 					end,
 				},
+				
+				{	pass_type = "texture",
+					texture_id = "swirl",
+					style_id = "swirl",
+
+					content_check_function = function(content, runtime_style, new_value)
+						local rarity = content.rarity
+						return (rarity == "unique" and not content.locked)
+					end,
+					content_change_function = function(content, runtime_style, new_value)
+						local skin = WeaponSkins.skins[content.skin_key]
+						local material_settings_name = skin and skin.material_settings_name
+						local material_settings = MaterialSettingsTemplates[material_settings_name]
+						local color = material_settings and (material_settings.rune_emissive_color or material_settings.color_glow_high) or Colors.get_table("promo", true)
+						local max = math.max(color.x or color[1], color.y or color[2], color.z or color[3])
+						local style_color = runtime_style.color
+						style_color[1] = 255
+						style_color[2] = 255*(color.x or color[1])/max
+						style_color[3] = 255*(color.y or color[2])/max
+						style_color[4] = 255*(color.z or color[3])/max
+					end,
+				},
+				
 			},
 		},
 		content = {
@@ -392,6 +415,7 @@ local function create_illusion_button()
 			hover_texture = "button_illusion_glow_white",
 			selection_texture = "button_illusion_glow",
 			equipped_texture = "button_illusion_glow",
+			swirl = "item_applied_illusion_icon", 
 			button_hotspot = {},
 		},
 		style = {
@@ -431,13 +455,15 @@ local function create_illusion_button()
 				color = { 255, 255, 255, 255 },
 				offset = {0,0,5},
 			},
+			
 			swirl = {
-				size = { 20, 20 },
+				texture_size = { 16, 16 },
 				horizontal_alignment = "center",
 				vertical_alignment = "center",
-				color = { 255, 0, 255, 255 },
+				color = { 255, 255, 0, 255 },
 				offset = {0,0,10},
 			},
+			
 		},
 		offset = {0,0,0},
 		scenegraph_id = "illusions_root",

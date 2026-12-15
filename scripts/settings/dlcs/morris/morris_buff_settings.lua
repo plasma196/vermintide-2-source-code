@@ -4632,7 +4632,7 @@ dlc_settings.proc_functions = {
 			end
 
 			local career_extension = ScriptUnit.extension(unit, "career_system")
-			career_extension:reduce_activated_ability_cooldown_percent(cooldown_to_reduce, 1, true)
+			career_extension:reduce_activated_ability_cooldown_percent(cooldown_to_reduce, 1, true, true)
 		end
 	end,
 	

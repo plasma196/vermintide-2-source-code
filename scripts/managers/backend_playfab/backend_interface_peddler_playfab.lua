@@ -1119,6 +1119,10 @@ function BackendInterfacePeddlerPlayFab:_refresh_login_rewards_cb(external_cb, r
 	
 	local login_rewards = result.FunctionResult
 
+	if login_rewards.event_type == "calendar" and login_rewards.num_allowed_old_segments_to_claim == nil then
+		login_rewards.num_allowed_old_segments_to_claim = 0
+	end
+
 	self._login_rewards = login_rewards
 
 	self:_update_store_rewards_claims(login_rewards)

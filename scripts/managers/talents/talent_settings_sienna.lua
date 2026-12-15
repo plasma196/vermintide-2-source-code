@@ -278,12 +278,12 @@ local buff_tweak_data = {
 	},
 	sienna_unchained_cdr_on_high_overcharge = {
 		update_frequency = 1,
-		min_overcharge = 0.80,
+		min_overcharge = 0.75,
 	},
 	sienna_unchained_cdr_on_high_overcharge_buff = {
-		bonus = 0.025,
-		description_multiplier = 0.10, 
-		max_stacks = 15,
+		bonus = 0.0375,
+		description_multiplier = 0.15, 
+		max_stacks = 10,
 	},
 	
 
@@ -1232,7 +1232,7 @@ TalentBuffTemplates.bright_wizard = {
 				multiplier = buff_tweak_data.sienna_unchained_cdr_on_high_overcharge_buff.multiplier,
 				max_stacks = buff_tweak_data.sienna_unchained_cdr_on_high_overcharge_buff.max_stacks,
 				refresh_durations = true,
-				duration = 0.5,
+				duration = 1.5,
 				refresh_other_stacks_on_remove = true,
 			}
 		},

@@ -1738,8 +1738,11 @@ function GenericStatusExtension:leap_finished()
 	self.buff_extension:trigger_procs("on_leap_finished")
 
 	if not self.is_server then
-		local go_id = Managers.state.unit_storage:go_id(self.unit)
-		Managers.state.network.network_transmit:send_rpc_server("rpc_leap_finished", go_id)
+		local network_manager = Managers.state.network
+		if network_manager:game() and network_manager:in_game_session() then
+			local go_id = Managers.state.unit_storage:go_id(self.unit)
+			network_manager.network_transmit:send_rpc_server("rpc_leap_finished", go_id)
+		end
 	end
 end
 
@@ -2448,21 +2451,21 @@ function GenericStatusExtension:set_invisible( invisible, skip_third_person, rea
 		flow_event_name = "lua_enabled_invisibility"
 		if is_third_person then
 			Managers.state.entity:system("fade_system"):set_min_fade(unit,fade_value)
-		end
 
-		if is_enemies then
-			local outline_extension = ScriptUnit.extension( self.unit, "outline_system" )
-			self._invisible_outline_id = outline_extension:add_outline(OutlineSettings.templates["invisible"])
-		end
-		
-		if not DEDICATED_SERVER then
-			self.update_funcs["invisible"] = GenericStatusExtension.update_invisibility
+			if is_enemies then
+				local outline_extension = ScriptUnit.extension( self.unit, "outline_system" )
+				self._invisible_outline_id = outline_extension:add_outline(OutlineSettings.templates["invisible"])
+			end
+
+			if not DEDICATED_SERVER then
+				self.update_funcs["invisible"] = GenericStatusExtension.update_invisibility
+			end
 		end
 	else
 		flow_event_name = "lua_disabled_invisibility"
-		if is_third_person then
+		
 			Managers.state.entity:system("fade_system"):set_min_fade(unit, 0)
-		end
+		
 
 		if is_enemies then
 			local outline_extension = ScriptUnit.extension( self.unit, "outline_system" )
@@ -2487,7 +2490,6 @@ function GenericStatusExtension:set_invisible( invisible, skip_third_person, rea
 		end
 	end
 
-	
 	local buff_extension = self.buff_extension
 	if not skip_stealth_proc then
 		if invisible then

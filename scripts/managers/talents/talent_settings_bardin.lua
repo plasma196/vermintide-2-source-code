@@ -1076,7 +1076,8 @@ TalentBuffTemplates.dwarf_ranger = {
 		buffs = {
 			{
 				icon = "bardin_slayer_passive",
-				stat_buff = "increased_weapon_damage",
+
+				stat_buff = "increased_weapon_damage_melee", 
 				refresh_durations = true,
 				refresh_other_stacks_on_remove = true,
 			}

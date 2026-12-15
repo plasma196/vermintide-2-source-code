@@ -2824,10 +2824,11 @@ InteractionDefinitions.active_event.client.stop = function( world, interactor_un
 	
 end
 InteractionDefinitions.active_event.client.can_interact = function( interactor_unit, interactable_unit, data, config )
-	local live_events_interface = Managers.backend:get_interface("live_events")
-	local live_events = live_events_interface and live_events_interface:get_active_events()
-	
-	return true 
+	local live_event_interface = Managers.backend:get_interface("live_events")
+	if not live_event_interface then return false end
+	local game_mode_data = live_event_interface:get_weekly_events_game_mode_data()
+	local live_events = live_event_interface:get_active_events()
+	return game_mode_data ~= nil or live_events ~= nil
 end
 
 InteractionDefinitions.active_event.client.hud_description = function(interactable_unit, data, config, fail_reason, interactor_unit)

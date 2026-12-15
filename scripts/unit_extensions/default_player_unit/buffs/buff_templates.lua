@@ -1199,7 +1199,7 @@ ProcFunctions = {
 		local template = buff.template
 		local cooldown_reduction = template.cooldown_reduction
 		local career_extension = ScriptUnit.has_extension(owner_unit, "career_system")
-		career_extension:reduce_activated_ability_cooldown_percent(cooldown_reduction)
+		career_extension:reduce_activated_ability_cooldown_percent(cooldown_reduction, nil, nil, true)
 	end,
 
 	maidenguard_add_power_buff_on_block = function( owner_unit, buff, params )
@@ -4093,7 +4093,7 @@ ProcFunctions = {
 			local career_extension = ScriptUnit.extension( owner_unit, "career_system" )
 			if career_extension and killing_blow_damage_source ~= "victor_bountyhunter_career_skill_weapon" then
 				local ignore_paused = true
-				career_extension:reduce_activated_ability_cooldown_percent( buff.multiplier,nil,ignore_paused )
+				career_extension:reduce_activated_ability_cooldown_percent( buff.multiplier,nil,ignore_paused)
 			end
 		end
 	end,
@@ -4135,19 +4135,16 @@ ProcFunctions = {
 
 	
 	markus_huntsman_reduce_activated_ability_cooldown_on_kill = function( owner_unit, buff, params )
-		if not ALIVE[owner_unit] then
-			return
-		end
-		
-		local killing_blow_data = params[1]
-		if not killing_blow_data then
-			return
-		end
+		local killing_blow_table = params [ 1 ]
+		local killer_unit = killing_blow_table[DamageDataIndex.ATTACKER]
 
-		local attack_type = killing_blow_data[DamageDataIndex.ATTACK_TYPE]
-		if RangedAttackTypes[attack_type] and attack_type ~= "grenade" then
-			local career_extension = ScriptUnit.extension( owner_unit, "career_system" )
-			career_extension:reduce_activated_ability_cooldown_percent( buff.multiplier, nil, nil, true )
+		if ALIVE[owner_unit] and owner_unit == killer_unit then
+
+			local attack_type = killing_blow_table[DamageDataIndex.ATTACK_TYPE]
+			if RangedAttackTypes[attack_type] and attack_type ~= "grenade" then
+				local career_extension = ScriptUnit.extension( owner_unit, "career_system" )
+				career_extension:reduce_activated_ability_cooldown_percent( buff.multiplier, nil, nil, true )
+			end
 		end
 	end,
 	
@@ -4266,7 +4263,7 @@ ProcFunctions = {
 					local internal_cooldown = template.internal_cooldown
 					local cooldown_removed = template.cooldown_reduction
 					local career_extension = ScriptUnit.extension( owner_unit, "career_system" )
-					career_extension:reduce_activated_ability_cooldown_percent( cooldown_removed )
+					career_extension:reduce_activated_ability_cooldown_percent( cooldown_removed , nil, nil, true)
 					buff.cooldown_timer = t + internal_cooldown
 				end
 			end
@@ -5834,10 +5831,8 @@ BuffTemplates = {
 				damage_profile = "bleed",
 				
 				hit_zone = "neck",
-
-
-				max_stacks = 2, 
-				refresh_durations = false, 
+				max_stacks = 1,
+				refresh_durations = true,
 				perks = { buff_perks.bleeding },
 			},
 		}
@@ -6182,7 +6177,8 @@ BuffTemplates = {
 				damage_profile = "sienna_unchained_burning_enemies_explosion_dot_damage",
 				damage_type = "burninating",
 				perks = { buff_perks.burning },
-				max_stacks = 3,
+				max_stacks = 1,
+				refresh_durations = true,
 			},
 		}
 	},

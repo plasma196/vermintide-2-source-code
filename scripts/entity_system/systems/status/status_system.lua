@@ -198,7 +198,7 @@ local rpc_status_change_bool_funcs = {
 	end,
 	invisible = function(status_ext, status, level, status_bool, unit, unit_go_id, other_unit, other_unit_go_id, skip_third_person)
 		status_ext:set_invisible( status_bool, skip_third_person, nil, nil )
-		return true, nil, nil, true
+		return true
 	end,
 	in_end_zone = function(status_ext, status, level, status_bool, unit, unit_go_id, other_unit, other_unit_go_id)
 		status_ext:set_in_end_zone( status_bool, other_unit )
@@ -235,9 +235,9 @@ function StatusSystem:rpc_status_change_bool( channel_id, status_id, status_bool
 
 	fassert(rpc_status_change_bool_funcs[status], "Unhandled status %s", status)
 
-	local set_valid, actual_status_bool, actual_other_unit, skip_rpc = rpc_status_change_bool_funcs[status](status_ext, status, level, status_bool, unit, game_object_id, other_unit, other_object_id, skip_third_person or false)
+	local set_valid, actual_status_bool, actual_other_unit = rpc_status_change_bool_funcs[status](status_ext, status, level, status_bool, unit, game_object_id, other_unit, other_object_id, skip_third_person or false)
 
-	if Managers.player.is_server and not skip_rpc then
+	if Managers.player.is_server  then
 		local peer_id = CHANNEL_TO_PEER_ID[ channel_id ]
 		if set_valid then
 			Managers.state.network.network_transmit:send_rpc_clients_except( "rpc_status_change_bool", peer_id, status_id, status_bool, game_object_id, other_object_id, skip_third_person or false)
